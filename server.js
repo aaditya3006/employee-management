@@ -12,6 +12,7 @@ const mimeTypes = {
   '.jpeg': 'image/jpeg',
   '.jpg': 'image/jpeg',
   '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
@@ -39,6 +40,9 @@ const server = http.createServer(async (req, res) => {
   if (requestUrl.pathname === '/api/indian-railway-news') {
     return require('./api/indian-railway-news.js')(req, res);
   }
+  if (requestUrl.pathname === '/api/feedback') {
+    return require('./api/feedback.js')(req, res);
+  }
 
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.writeHead(405).end('Method not allowed');
@@ -52,7 +56,9 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(400).end('Bad request');
     return;
   }
-  const requestedPath = decodedPath === '/' ? '/index.html' : decodedPath;
+  // Legacy URL (kept alive on Vercel through vercel.json rewrites)
+  const legacyAliases = { '/railsaathi-logo.png': '/images/railsaathi-logo.png' };
+  const requestedPath = decodedPath === '/' ? '/index.html' : (legacyAliases[decodedPath] || decodedPath);
   const filePath = path.resolve(root, `.${requestedPath}`);
   if (filePath !== root && !filePath.startsWith(`${root}${path.sep}`)) {
     res.writeHead(403).end('Forbidden');

@@ -3,3 +3,6 @@
 .git
 .agents
 node_modules
+.vercel
+.env*
+docs

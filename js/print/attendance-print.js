@@ -1,5 +1,5 @@
 /* ==========================================================================
-   RAILSAATHI - ATTENDANCE PRINT ENGINE (RULE R3 IMMUTABLE)
+   RAILSAATHI - ATTENDANCE PRINT ENGINE
    js/print/attendance-print.js
    ========================================================================== */
 
@@ -8,18 +8,17 @@
       else { showTillNow(); }
     }
 
-    function executeAttPrint(orientation) {
+    async function executeAttPrint(orientation) {
+      await window.RSPrint.fontsReady();
       clearDynamicPrintStyles();
-      const styleEl = document.createElement('style');
-      styleEl.id = 'dynamic-print-style';
-      styleEl.innerHTML = orientation === 'landscape'
-        ? `@media print { @page { size: landscape; margin: 10mm; } #att-pdf-content { width: 100% !important; } }`
-        : `@media print { @page { size: portrait; margin: 10mm; } #att-pdf-content { width: 100% !important; } }`;
-      document.head.appendChild(styleEl);
+      // Fixed A4 (not the device default paper) so Letter-default PCs print the same as phones.
+      const size = orientation === 'landscape' ? 'A4 landscape' : 'A4 portrait';
+      window.RSPrint.applyPrintStyle(
+        `@page { size: ${size}; margin: 10mm; }`,
+        `#att-pdf-content { width: 100% !important; max-width: none !important; }`
+      );
       window.print();
     }
-
-
 
 window.printAtt = printAtt;
 window.executeAttPrint = executeAttPrint;
