@@ -120,6 +120,11 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <!-- Base & Shared Utilities CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@200;300;400;600;700&family=Italiana&family=Noto+Sans+Devanagari:wght@400;700&family=Poppins:wght@300;400;600&family=Sora:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/base.css">
   <!-- Section Scoped CSS -->
   <link rel="stylesheet" href="css/sections/landing.css">
@@ -140,7 +145,7 @@
 </head>
 
 <body id="app-body" class="show-marketing-landing">
-  <div class="rs-page-loader" role="status" aria-live="polite" aria-label="RailSaarthi loading"><div class="rs-page-loader__content"><img class="rs-page-loader__logo" src="railsaathi-logo.png" alt=""><p class="rs-page-loader__name">RailSaarthi</p><p class="rs-page-loader__tag" lang="hi">TA banao, aasani se!!</p><div class="rs-page-loader__bar" aria-hidden="true"></div></div></div>
+  <div class="rs-page-loader" role="status" aria-live="polite" aria-label="RailSaarthi loading"><div class="rs-page-loader__content"><img class="rs-page-loader__logo" src="images/railsaathi-logo.png" alt=""><p class="rs-page-loader__name">RailSaarthi</p><p class="rs-page-loader__tag" lang="hi">TA banao, aasani se!!</p><div class="rs-page-loader__bar" aria-hidden="true"></div></div></div>
   <div id="toast" class="no-print" aria-live="polite"></div>
   <div id="playstore-coming-soon-popup" class="playstore-coming-soon-popup no-print" role="status"
     aria-live="polite" aria-atomic="true" hidden>
@@ -318,7 +323,7 @@
     <header class="landing-topbar">
       <a href="#landing-home" class="landing-brand">
         <div class="landing-brand__mark">
-          <img src="railsaathi-logo.png" alt="RailSaarthi Logo">
+          <img src="images/railsaathi-logo.png" alt="RailSaarthi Logo">
         </div>
         <div class="landing-brand__meta">
           <h1 class="landing-brand__name" data-typing-brand aria-label="RailSaarthi">RailSaarthi</h1>
@@ -398,7 +403,7 @@
           <div class="landing-hero__panel">
             <figure class="landing-marvel-gallery is-animating" id="landing-marvel-gallery" aria-live="polite">
               <span class="landing-marvel-category-badge" id="landing-marvel-category">VANDE BHARAT EXPRESS</span>
-              <img id="landing-marvel-image" src="images/train0.png" alt="Indian railway train" loading="eager"
+              <img id="landing-marvel-image" src="images/train0.webp" alt="Indian railway train" loading="eager" fetchpriority="high"
                 decoding="async">
               <figcaption class="landing-hero__media-caption">
                 <span id="landing-marvel-title">Vande Bharat Express</span>
@@ -630,13 +635,34 @@
       </section>
 
       <section class="landing-section" id="landing-support">
-        <div class="landing-contact-card">
-          <span>Developer Support</span>
-          <strong>Direct Feedback & Engineering Support</strong>
-          <a class="landing-contact-link" href="mailto:211adityaraj@gmail.com" aria-label="Email RailSaarthi Support">
-            <i class="fa-solid fa-envelope"></i>
-            <span>211adityaraj@gmail.com</span>
-          </a>
+        <div class="landing-support-grid">
+          <div class="landing-contact-card">
+            <span>Developer Support</span>
+            <strong>Direct Feedback & Engineering Support</strong>
+            <p>For direct feedback and engineering support, use the suggestion form beside this panel.</p>
+          </div>
+          <div class="landing-feedback-card">
+            <span class="landing-feedback-eyebrow">Help shape RailSaarthi</span>
+            <h3>Suggestions &amp; Feedback</h3>
+            <p>Share an idea for something to add or change.</p>
+            <form class="feedback-form">
+              <label>What can we improve?
+                <select name="category">
+                  <option>Suggestion</option>
+                  <option>Feature request</option>
+                  <option>Change to existing feature</option>
+                  <option>Bug report</option>
+                  <option>Others</option>
+                </select>
+              </label>
+              <label>Your message
+                <textarea name="message" rows="4" maxlength="3000" required
+                  placeholder="Write your suggestion or feedback here..."></textarea>
+              </label>
+              <button type="submit">Send</button>
+              <p class="feedback-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
         </div>
 
       </section>
@@ -649,7 +675,7 @@
         <div class="landing-footer-brand">
           <a href="#landing-home" class="landing-brand">
             <div class="landing-brand__mark">
-              <img src="railsaathi-logo.png" alt="RailSaarthi logo">
+              <img src="images/railsaathi-logo.png" alt="RailSaarthi logo">
             </div>
             <h3 class="landing-brand__name">RailSaarthi</h3>
           </a>
@@ -680,7 +706,7 @@
           <h4>Security & Access</h4>
           <ul>
             <li><a href="#login" onclick="return window.openMarketingLogin(event)">Portal Login</a></li>
-            <li><a href="mailto:211adityaraj@gmail.com">Contact Support</a></li>
+            <li><a href="#landing-support">Contact Support</a></li>
             <li><a href="#download">Latest Release</a></li>
           </ul>
         </div>
@@ -715,7 +741,7 @@
       <div class="text-center mb-2">
         <div class="login-brand-mark"
           style="width:84px;height:84px;margin:0 auto 12px;border-radius:22px;border:2px solid rgba(255,255,255,0.18);overflow:hidden;display:flex;align-items:center;justify-content:center;background:#ffffff;padding:10px;box-shadow:0 18px 36px rgba(2,6,23,0.22);">
-          <img src="railsaathi-logo.png" alt="RailSaarthi logo">
+          <img src="images/railsaathi-logo.png" alt="RailSaarthi logo">
         </div>
         <h2 class="text-xl font-bold text-white tracking-tight" style="font-family:'Inter',sans-serif;">RailSaarthi</h2>
         <p
@@ -965,7 +991,6 @@
 
       <button onclick="closeSidebar(); showSection('admin-section')"
         class="text-left p-3 hover:bg-blue-800 rounded transition">Employees</button>
-
     </div>
     <div class="border-t border-blue-700 mt-auto p-4 bg-blue-800 rounded-lg">
       <button onclick="toggleUserMenu()"
@@ -1144,7 +1169,7 @@
         <h2 class="font-bold text-lg md:text-xl flex items-center gap-2">
           <div
             class="app-brand-mark h-10 w-10 rounded-lg p-0.5 flex items-center justify-center">
-            <img src="railsaathi-logo.png" alt="RailSaarthi logo" class="h-full w-full">
+            <img src="images/railsaathi-logo.png" alt="RailSaarthi logo" class="h-full w-full">
           </div>
           <div class="flex flex-col leading-none">
             <span class="font-bold text-sm md:text-base">RailSaarthi</span>
@@ -1165,7 +1190,7 @@
 
   <div id="home-section" class="no-print" style="display:none;">
       <div class="rail-home-banner">
-        <img class="rail-home-banner-bg" src="images/homecard.png" alt="Indian Railway">
+        <img class="rail-home-banner-bg" src="images/homecard.webp" alt="Indian Railway" loading="lazy" decoding="async">
         <div class="rail-home-banner-text">
           <h2 id="home-welcome-title">Welcome</h2>
           <p>Quick actions</p>
@@ -1220,6 +1245,28 @@
       <div id="dashboard-railway-news-list" class="dashboard-news-list">
         <p class="dashboard-news-state">Loading news...</p>
       </div>
+    </section>
+    <section class="feedback-card" aria-labelledby="home-feedback-heading">
+      <span class="feedback-eyebrow">Help shape RailSaarthi</span>
+      <h3 id="home-feedback-heading">Suggestions &amp; Feedback</h3>
+      <p>Tell us what you would like to see added or changed.</p>
+      <form class="feedback-form">
+        <label>What can we improve?
+          <select name="category">
+            <option>Suggestion</option>
+            <option>Feature request</option>
+            <option>Change to existing feature</option>
+            <option>Bug report</option>
+            <option>Others</option>
+          </select>
+        </label>
+        <label>Your message
+          <textarea name="message" rows="4" maxlength="3000" required
+            placeholder="Write your suggestion or feedback here..."></textarea>
+        </label>
+        <button type="submit">Send</button>
+        <p class="feedback-status" role="status" aria-live="polite"></p>
+      </form>
     </section>
   </div>
 
@@ -2293,6 +2340,7 @@
   <script src="js/sections/landing.js"></script>
   <script src="js/sections/login.js"></script>
   <script src="js/sections/home-menu.js"></script>
+  <script src="js/sections/feedback.js"></script>
   <script src="js/sections/night-patrolling.js"></script>
   <script src="js/sections/keyman.js"></script>
   <script src="js/sections/attendance.js"></script>
@@ -2302,11 +2350,14 @@
   <script src="js/sections/profile.js"></script>
   <script src="js/sections/settings.js"></script>
   <script src="js/sections/user-management.js"></script>
+  <script src="js/core/history-nav.js"></script>
 
   <!-- Print Engines (Rule R3 Immutable) -->
+  <script src="js/print/print-core.js"></script>
   <script src="js/print/ta-journal-print.js"></script>
   <script src="js/print/attendance-print.js"></script>
   <script src="js/print/night-patrolling-print.js"></script>
+  <script src="js/print/print-hooks.js"></script>
 
   <!-- INTRO SPLASH (original — kept intact) -->
   <div id="intro-splash" class="intro-container no-print" style="display:none;">
@@ -3047,6 +3098,10 @@
   window.addEventListener('scroll',function(){ if(!ticking){ requestAnimationFrame(update); ticking=true; } },{passive:true});
 })();
 </script>
-</body>
+    <script type="module">
+      import { inject } from "/js/vendor/vercel-analytics.mjs";
+      inject();
+    </script>
+  </body>
 
 </html>

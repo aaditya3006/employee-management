@@ -145,9 +145,10 @@
       setTimeout(fitReportToPage, 60);
     }
 
-    function fitReportToPage() {
+    function fitReportToPage(options) {
       var wrapper = document.getElementById('ta-report-wrapper');
       if (!wrapper) return;
+      options = options || {};
 
       // Save original style properties
       var origMinHeight = wrapper.style.minHeight;
@@ -155,13 +156,13 @@
       var origPosition = wrapper.style.position;
       var origBoxSizing = wrapper.style.boxSizing;
 
-      // Force wrapper to A4 layout dimensions for measurement
+      // On screen: measure at A4 layout width. For printing: keep the real print width.
       wrapper.style.minHeight = '0';
-      wrapper.style.width = '794px';
+      if (!options.keepWidth) wrapper.style.width = '794px';
       wrapper.style.position = 'relative';
       wrapper.style.boxSizing = 'border-box';
 
-      var MAX_HEIGHT = 1020;
+      var MAX_HEIGHT = options.maxHeight || 1020;
       var MIN_FONT = 9.0;
       var largestFont = 26.0;
       var smallestFont = MIN_FONT;
@@ -197,46 +198,140 @@
       wrapper.style.boxSizing = origBoxSizing;
     }
 
-    function printTaJournal() {
-      clearDynamicPrintStyles();
-      const styleEl = document.createElement('style');
-      styleEl.id = 'dynamic-print-style';
-      styleEl.innerHTML = `
-    @page { size: A4 landscape; margin: 4mm 4mm 0; }
-    @media print {
-      #ta-pdf-content { position: static !important; width: 100% !important; padding: 0 !important; box-shadow: none !important; display: block !important; }
-      #ta-report-content { display: none !important; }
-      #ta-pdf-content .ta-page-1,
-      #ta-pdf-content .ta-page-2 { height: auto !important; max-height: none !important; overflow: visible !important; zoom: 0.79; width: 100% !important; }
-      #ta-pdf-content .ta-page-1 { padding-bottom: 0 !important; }
-      #ta-pdf-content .ta-j-table td { height: 44px !important; }
-      #ta-pdf-content .ta-j-table td.ta-obj-cell { height: 44px !important; padding: 0 !important; }
-      #ta-pdf-content .ta-j-table .ta-obj-container { height: 44px !important; max-height: 44px !important; line-height: 1.15 !important; }
-      #ta-pdf-content .ta-certificate { font-size: 10pt !important; line-height: 1.2 !important; margin-top: 2mm !important; }
-      #ta-pdf-content .ta-page-1 { page-break-after: always !important; break-after: page !important; }
+    /* ---- TA JOURNAL: 2 x A4 landscape pages, exactly two sheets on every device ---- */
+    function buildTaJournalPrintRules(P, zoom, measuring) {
+      const z = zoom || 0.79;
+      const RP = window.RSPrint;
+      const SHEET_W = 289;                         // 297mm paper - 4mm side margins
+      const PAGE_H = 207;                          // 210mm paper - ~3mm spare (no extra page)
+      const TOP = 4;                               // top margin inside each sheet
+      const blockHeight = measuring ? 'auto' : (PAGE_H / z).toFixed(3) + 'mm';
+      const blockOverflow = measuring ? 'visible' : 'hidden';
+      return RP.baseRules(P, 'ta-preview-section', '#ta-pdf-content') + `
+        ${P} #ta-report-content { display: none !important; }
+        ${P} #ta-pdf-content {
+          display: block !important;
+          position: static !important;
+          box-sizing: border-box !important;
+          width: ${SHEET_W}mm !important;
+          max-width: none !important;
+          margin: 0 0 0 4mm !important;
+          padding: 0 !important;
+          box-shadow: none !important;
+          border-radius: 0 !important;
+          overflow: visible !important;
+          background: #fff !important;
+        }
+        ${P} #ta-pdf-content .ta-page-1,
+        ${P} #ta-pdf-content .ta-page-2 {
+          display: block !important;
+          box-sizing: border-box !important;
+          width: 100% !important;
+          max-width: none !important;
+          height: ${blockHeight} !important;
+          max-height: none !important;
+          margin: 0 !important;
+          padding: ${(TOP / z).toFixed(3)}mm 0 0 !important;
+          overflow: ${blockOverflow} !important;
+          zoom: ${z.toFixed(4)};
+          break-inside: avoid !important;
+          page-break-inside: avoid !important;
+        }
+        ${P} #ta-pdf-content .ta-page-1 { page-break-after: always !important; break-after: page !important; }
+        ${P} #ta-pdf-content .ta-page-2 { page-break-after: auto !important; break-after: auto !important; }
+        ${P} #ta-pdf-content .ta-j-table td { height: 44px !important; }
+        ${P} #ta-pdf-content .ta-j-table td.ta-obj-cell { height: 44px !important; padding: 0 !important; }
+        ${P} #ta-pdf-content .ta-j-table .ta-obj-container { height: 44px !important; max-height: 44px !important; line-height: 1.15 !important; }
+        ${P} #ta-pdf-content .ta-certificate { font-size: 10pt !important; line-height: 1.2 !important; margin-top: 2mm !important; }
+      `;
     }
-  `;
-      document.head.appendChild(styleEl);
+
+    function prepareTaJournalPrint() {
+      const RP = window.RSPrint;
+      const zoom = RP.fitZoom({
+        start: 0.79,
+        min: 0.45,
+        limit: RP.mm(207) - 4,
+        build: (P, z, measuring) => buildTaJournalPrintRules(P, z, measuring),
+        measure: () => {
+          let tallest = 0;
+          document.querySelectorAll('#ta-pdf-content .ta-page-1, #ta-pdf-content .ta-page-2').forEach(el => {
+            tallest = Math.max(tallest, el.getBoundingClientRect().height);
+          });
+          return tallest;
+        }
+      });
+      RP.applyPrintStyle('@page { size: A4 landscape; margin: 0; }', buildTaJournalPrintRules('html', zoom, false));
+    }
+
+    async function printTaJournal() {
+      // Browsers that honour @page (Chrome, Edge, Android Chrome, Firefox) pick A4 landscape on their own.
+      // Only iOS/Safari needs the manual reminder.
+      if (!window.RSPrint.honorsPageSize()) {
+        const acknowledged = window.confirm(
+          'TA Journal print settings\n\n' +
+          'Please set the following in the print dialog:\n' +
+          '- Paper size: ISO A4\n' +
+          '- Orientation: Landscape\n\n' +
+          'Then select your printer or "Save as PDF".\n\n' +
+          'Continue to the print dialog?'
+        );
+        if (!acknowledged) return;
+      }
+      await window.RSPrint.fontsReady();
+      clearDynamicPrintStyles();
+      prepareTaJournalPrint();
       window.print();
     }
 
-    function printTaReport() {
-      clearDynamicPrintStyles();
-      const styleEl = document.createElement('style');
-      styleEl.id = 'dynamic-print-style';
-      styleEl.innerHTML = `
-    @page { size: A4 portrait; margin: 8mm; }
-    @media print {
-      #ta-report-content { position: static !important; width: 100% !important; padding: 0 !important; box-shadow: none !important; display: block !important; border-radius: 0px !important; }
-      #ta-pdf-content { display: none !important; }
-      #ta-report-wrapper { border: 1.5px solid #000 !important; }
+    /* ---- TA REPORT: 1 x A4 portrait page ---- */
+    function buildTaReportPrintRules(P) {
+      return window.RSPrint.baseRules(P, 'ta-preview-section', '#ta-report-content') + `
+        ${P} #ta-pdf-content { display: none !important; }
+        ${P} #ta-report-content {
+          display: block !important;
+          position: static !important;
+          box-sizing: border-box !important;
+          width: 194mm !important;
+          max-width: none !important;
+          margin: 8mm auto 0 !important;
+          padding: 0 !important;
+          box-shadow: none !important;
+          border-radius: 0 !important;
+          background: #fff !important;
+          overflow: visible !important;
+          break-inside: avoid !important;
+          page-break-inside: avoid !important;
+        }
+        ${P} #ta-report-wrapper { width: 100% !important; border: 1.5px solid #000 !important; border-radius: 0 !important; }
+      `;
     }
-  `;
-      document.head.appendChild(styleEl);
+
+    function prepareTaReportPrint() {
+      const RP = window.RSPrint;
+      // Fit the report text at the real print width (194mm) inside the 281mm printable height.
+      RP.withMeasureLayout(buildTaReportPrintRules('html.rs-measure'), function () {
+        fitReportToPage({ keepWidth: true, maxHeight: RP.mm(279) });
+      });
+      RP.applyPrintStyle('@page { size: A4 portrait; margin: 0; }', buildTaReportPrintRules('html'));
+    }
+
+    async function printTaReport() {
+      await window.RSPrint.fontsReady();
+      clearDynamicPrintStyles();
+      prepareTaReportPrint();
       window.print();
     }
 
-    window.addEventListener('afterprint', clearDynamicPrintStyles);
+    /* After printing, restore normal screen preview sizing of the report. */
+    window.addEventListener('afterprint', function () {
+      clearDynamicPrintStyles();
+      if (document.getElementById('ta-report-wrapper')) {
+        try { fitReportToPage(); } catch (e) { /* preview only */ }
+      }
+    });
+
+
 
 
 
@@ -246,3 +341,5 @@ window.generateTaReport = generateTaReport;
 window.fitReportToPage = fitReportToPage;
 window.printTaJournal = printTaJournal;
 window.printTaReport = printTaReport;
+window.prepareTaJournalPrint = prepareTaJournalPrint;
+window.prepareTaReportPrint = prepareTaReportPrint;

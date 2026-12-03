@@ -357,7 +357,7 @@
       const gallery = document.getElementById('landing-marvel-gallery');
       const image = document.getElementById('landing-marvel-image');
       if (image) {
-        image.src = 'images/train0.png';
+        image.src = 'images/train0.webp';
         image.alt = 'Indian railway train';
       }
 

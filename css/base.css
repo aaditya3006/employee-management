@@ -3,7 +3,6 @@
    css/base.css
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@200;300;400;600;700&family=Italiana&family=Noto+Sans+Devanagari:wght@400;700&family=Poppins:wght@300;400;600&family=Sora:wght@400;500;600;700;800&display=swap');
 
 :root {
   color-scheme: light;
@@ -30,7 +29,7 @@ body {
   padding: 0;
   min-height: 100vh;
   background-color: #f8fafc;
-  background-image: url('../images/bg.png');
+  background-image: url('../images/bg.webp');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
