@@ -92,26 +92,21 @@ body.show-marketing-landing.landing-login-open #login-screen {
     right: 28px;
     bottom: 76px;
     left: auto;
-    width: min(440px, calc(100vw - 56px));
+    width: auto;
     min-height: 0;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 26px;
-    border-left: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: -18px 20px 70px rgba(0, 0, 0, 0.48);
+    padding: 0;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
     animation: landingLoginSlideIn 0.42s cubic-bezier(.22, .8, .25, 1) both;
   }
 
   body.show-marketing-landing.landing-login-open #login-screen::before {
-    content: "";
-    position: absolute;
-    left: -16px;
-    top: 42%;
-    width: 0;
-    height: 0;
-    border-top: 16px solid transparent;
-    border-bottom: 16px solid transparent;
-    border-right: 16px solid rgba(255, 255, 255, 0.2);
-    filter: drop-shadow(-2px 0 2px rgba(0, 0, 0, 0.2));
+    display: none;
+    content: none;
   }
 }
 
@@ -123,23 +118,29 @@ body.show-marketing-landing.landing-login-open #login-screen {
 
 .login-back-button {
   position: absolute;
-  top: 18px;
-  left: 18px;
+  top: 14px;
+  left: 14px;
   z-index: 5;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   color: #fff;
-  border: 1px solid rgba(255,255,255,.25);
+  border: 1px solid rgba(255,255,255,.22);
   border-radius: 999px;
-  background: rgba(0,0,0,.28);
+  background: rgba(255,255,255,.08);
   cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.login-back-button:hover {
+  background: rgba(255,255,255,.16);
+  border-color: rgba(255,255,255,.38);
 }
 
 @media (max-width: 767px) {
-  .login-back-button { top: 12px; left: 12px; }
+  .login-back-button { top: 14px; left: 14px; }
 }
 
 .landing-language-toggle,
@@ -2402,6 +2403,2047 @@ body.show-marketing-landing[data-landing-theme="dark"] {
   }
   to {
     clip-path: circle(var(--theme-reveal-radius, 160vmax) at var(--theme-origin-x, 50vw) var(--theme-origin-y, 50vh));
+  }
+}
+
+/* ==========================================================================
+   HORIZONA-INSPIRED EDITORIAL DESIGN SYSTEM FOR RAILSAARTHI LANDING PAGE
+   Scoped to #railsaathi-landing
+   ========================================================================== */
+#railsaathi-landing {
+  --ink: #0e1a2b;
+  --ink-2: #3f4d63;
+  --ink-3: #6b778a;
+  --blue: #1667c8;
+  --blue-2: #0f52a6;
+  --sky: #2b7fd9;
+  --white: #ffffff;
+  --white-2: rgba(255, 255, 255, 0.82);
+  --white-3: rgba(255, 255, 255, 0.55);
+  --serif: "DM Serif Display", "Iowan Old Style", Georgia, serif;
+  --sans: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --lp-bg: #f6f9fd;
+  --lp-surface: #ffffff;
+  --lp-surface-card: #ffffff;
+  --lp-surface-solid: #ffffff;
+  --lp-border: rgba(14, 26, 43, 0.1);
+  --lp-border-subtle: rgba(14, 26, 43, 0.08);
+  --lp-primary: var(--blue);
+  --lp-primary-hover: var(--blue-2);
+  --lp-text-title: var(--ink);
+  --lp-text-body: var(--ink-2);
+  --lp-text-muted: var(--ink-3);
+
+  background: var(--lp-bg);
+  background-image: none;
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+#railsaathi-landing[data-theme="dark"] {
+  --ink: #f1f5f9;
+  --ink-2: #cbd5e1;
+  --ink-3: #94a3b8;
+  --blue: #3b82f6;
+  --blue-2: #2563eb;
+  --sky: #081220;
+
+  --lp-bg: #081220;
+  --lp-surface: #0f1c30;
+  --lp-surface-card: #122138;
+  --lp-surface-solid: #122138;
+  --lp-border: rgba(255, 255, 255, 0.14);
+  --lp-border-subtle: rgba(255, 255, 255, 0.1);
+  --lp-primary: var(--blue);
+  --lp-primary-hover: var(--blue-2);
+  --lp-text-title: #f1f5f9;
+  --lp-text-body: #cbd5e1;
+  --lp-text-muted: #94a3b8;
+  background: var(--lp-bg);
+  color: var(--lp-text-title);
+}
+
+#railsaathi-landing[data-theme="dark"] .landing-topbar {
+  background: linear-gradient(180deg, rgba(8, 18, 32, 0.72) 0%, rgba(8, 18, 32, 0.36) 70%, rgba(8, 18, 32, 0) 100%);
+}
+
+#railsaathi-landing[data-theme="dark"] .landing-brand__mark {
+  background: transparent;
+  box-shadow: none;
+}
+
+#railsaathi-landing[data-theme="dark"] .landing-language-toggle,
+#railsaathi-landing[data-theme="dark"] .landing-topbar__controls .landing-theme-toggle,
+#railsaathi-landing[data-theme="dark"] .menu {
+  background: transparent;
+  border: 0;
+  color: #f1f5f9;
+}
+
+#railsaathi-landing[data-theme="dark"] .landing-language-toggle button {
+  color: #cbd5e1;
+}
+
+#railsaathi-landing[data-theme="dark"] .landing-language-toggle button[aria-pressed="true"] {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+#railsaathi-landing[data-theme="dark"] .landing-topbar__controls .landing-theme-toggle:hover {
+  background: transparent;
+  opacity: 0.75;
+  color: #ffffff;
+}
+
+#railsaathi-landing[data-theme="dark"] .landing-hero.scene::before {
+  background:
+    linear-gradient(180deg, rgba(8, 18, 32, 0.38) 0%, rgba(8, 18, 32, 0) 14%),
+    linear-gradient(90deg, rgba(8, 18, 32, 0.56) 0%, rgba(8, 18, 32, 0.34) 22%, rgba(8, 18, 32, 0.12) 38%, rgba(8, 18, 32, 0) 50%),
+    linear-gradient(0deg, rgba(4, 10, 20, 0.44) 0%, rgba(4, 10, 20, 0) 20%);
+}
+
+#railsaathi-landing[data-theme="dark"] .scene .play .disc {
+  background: rgba(15, 28, 48, 0.72);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #f1f5f9;
+}
+
+#railsaathi-landing[data-theme="dark"] .scene .chapters {
+  --c: #f1f5f9;
+  --c-dim: rgba(241, 245, 249, 0.55);
+  --c-track: rgba(241, 245, 249, 0.22);
+}
+
+#railsaathi-landing[data-theme="dark"] .sheet {
+  background: rgba(8, 18, 32, 0.94);
+}
+
+#railsaathi-landing[data-theme="dark"] .sheet .close {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #f1f5f9;
+}
+
+#railsaathi-landing[data-theme="dark"] .sheet nav a {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 900px) {
+  #railsaathi-landing[data-theme="dark"] .scene::before {
+    background:
+      linear-gradient(180deg, rgba(8, 18, 32, 0.58) 0%, rgba(8, 18, 32, 0.38) 32%, rgba(8, 18, 32, 0) 56%),
+      linear-gradient(0deg, rgba(4, 10, 20, 0.44) 0%, rgba(4, 10, 20, 0) 20%);
+  }
+}
+
+#railsaathi-landing[data-lang="hi"],
+#railsaathi-landing[data-lang="mr"],
+#railsaathi-landing[data-lang="hi"] *,
+#railsaathi-landing[data-lang="mr"] * {
+  font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
+}
+
+#railsaathi-landing a,
+#railsaathi-landing button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Top Bar (3-column Horizona layout, fixed over hero) ---------- */
+#railsaathi-landing .landing-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 15;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: max(6px, env(safe-area-inset-top, 0px)) max(clamp(16px, 4.4vw, 72px), env(safe-area-inset-right, 0px)) 6px max(clamp(16px, 4.4vw, 72px), env(safe-area-inset-left, 0px));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.36) 70%, rgba(255, 255, 255, 0) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 0;
+  box-shadow: none;
+}
+
+#railsaathi-landing .landing-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: scale 0.2s var(--ease);
+}
+
+#railsaathi-landing .landing-brand:active {
+  scale: 0.95;
+}
+
+#railsaathi-landing .landing-brand__mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 0;
+  overflow: visible;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  flex-shrink: 0;
+}
+
+#railsaathi-landing .landing-brand__mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#railsaathi-landing .landing-brand__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+#railsaathi-landing .landing-brand__name {
+  margin: 0;
+  font: 700 15.5px/1.05 var(--sans);
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--ink);
+}
+
+#railsaathi-landing .landing-brand__copy {
+  margin: 0;
+  font: 500 9.5px/1.1 var(--sans);
+  color: var(--ink-3);
+  letter-spacing: 0.01em;
+}
+
+#railsaathi-landing .landing-nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.5vw, 36px);
+}
+
+#railsaathi-landing .landing-nav-links a {
+  position: relative;
+  padding: 3px 0;
+  font: 500 13px var(--sans);
+  color: var(--ink-2);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.4s var(--ease), scale 0.2s var(--ease);
+}
+
+#railsaathi-landing .landing-nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transition: transform 0.5s var(--ease);
+}
+
+#railsaathi-landing .landing-nav-links a:hover,
+#railsaathi-landing .landing-nav-links a[aria-current] {
+  color: var(--ink);
+}
+
+#railsaathi-landing .landing-nav-links a[aria-current] {
+  font-weight: 600;
+}
+
+#railsaathi-landing .landing-nav-links a:hover::after,
+#railsaathi-landing .landing-nav-links a[aria-current]::after {
+  transform: scaleX(1);
+}
+
+#railsaathi-landing .landing-nav-links a:active {
+  scale: 0.95;
+}
+
+#railsaathi-landing .landing-topbar__controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+#railsaathi-landing .landing-language-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(14, 26, 43, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+#railsaathi-landing .landing-language-toggle button {
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font: 600 11px/1 var(--sans);
+  padding: 6px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+#railsaathi-landing .landing-language-toggle button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--white);
+}
+
+#railsaathi-landing .landing-topbar__controls .landing-theme-toggle {
+  position: static;
+  left: auto;
+  bottom: auto;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: opacity 0.25s var(--ease), scale 0.2s var(--ease);
+}
+
+#railsaathi-landing .landing-topbar__controls .landing-theme-toggle:hover {
+  transform: none;
+  background: transparent;
+  opacity: 0.72;
+  color: var(--ink);
+}
+
+#railsaathi-landing .landing-topbar__controls .landing-theme-toggle svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+}
+
+/* Pill buttons */
+#railsaathi-landing .pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px 0 16px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: var(--white);
+  font: 600 12.5px var(--sans);
+  text-decoration: none;
+  box-shadow: 0 10px 30px -10px rgba(22, 103, 200, 0.7);
+  transition: background 0.4s var(--ease), scale 0.4s var(--ease);
+}
+
+#railsaathi-landing .pill:hover {
+  background: var(--blue-2);
+  scale: 1.03;
+}
+
+#railsaathi-landing .pill:active {
+  scale: 0.95;
+}
+
+#railsaathi-landing .pill svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate 0.4s var(--ease);
+}
+
+#railsaathi-landing .pill:hover svg {
+  translate: 3px 0;
+}
+
+/* Mobile Menu Button & Frosted Sheet */
+#railsaathi-landing .menu {
+  display: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  flex-shrink: 0;
+  border-radius: 50%;
+  place-items: center;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: opacity 0.25s var(--ease), scale 0.2s var(--ease);
+}
+
+#railsaathi-landing .menu:active {
+  scale: 0.94;
+}
+
+#railsaathi-landing .menu svg,
+#railsaathi-landing .sheet .close svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+#railsaathi-landing .sheet {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top, 0px));
+  right: 12px;
+  bottom: auto;
+  left: 12px;
+  z-index: 40;
+  display: none;
+  flex-direction: column;
+  max-height: calc(100svh - 20px);
+  overflow-y: auto;
+  padding: 14px 18px 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(14, 26, 43, 0.12);
+  box-shadow: 0 22px 54px -16px rgba(8, 24, 48, 0.28);
+  background: rgba(250, 252, 255, 0.94);
+  backdrop-filter: blur(22px) saturate(1.3);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+}
+
+#railsaathi-landing .sheet.open {
+  display: flex;
+}
+
+#railsaathi-landing .sheet .bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#railsaathi-landing .sheet .close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(14, 26, 43, 0.14);
+  color: var(--ink);
+  background: transparent;
+}
+
+#railsaathi-landing .sheet nav {
+  display: grid;
+  gap: 0;
+  margin-top: 14px;
+}
+
+#railsaathi-landing .sheet nav a {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(14, 26, 43, 0.08);
+  font: 400 21px/1.2 var(--serif);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+#railsaathi-landing .sheet nav a[aria-current] {
+  color: var(--blue);
+}
+
+#railsaathi-landing .sheet nav a small {
+  font: 600 10px var(--sans);
+  letter-spacing: 0.16em;
+  color: var(--blue);
+}
+
+#railsaathi-landing .sheet .sfoot {
+  margin-top: 16px;
+  display: grid;
+  gap: 10px;
+}
+
+#railsaathi-landing .sheet .sfoot p {
+  margin: 0;
+  font: 500 12px var(--sans);
+  color: var(--ink-3);
+}
+
+#railsaathi-landing .sheet .sfoot .pill {
+  height: 40px;
+  justify-content: space-between;
+  padding: 0 18px;
+  color: #ffffff;
+  font-size: 13px;
+}
+
+/* ---------- Hero Scene (100svh, full-bleed film + haze) ---------- */
+#railsaathi-landing .landing-shell {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+#railsaathi-landing .landing-hero.scene {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-height: 580px;
+  height: 100vh;
+  height: 100svh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#railsaathi-landing .scene .poster {
+  position: absolute;
+  inset: 0;
+  z-index: -5;
+  background: var(--sky) url("../media/poster.webp") center/cover no-repeat;
+}
+
+#railsaathi-landing .scene video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -3;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#railsaathi-landing .scene video.on {
+  opacity: 1;
+}
+
+#railsaathi-landing .landing-hero.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  translate: none;
+  animation: none;
+  clip-path: none;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 13%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.32) 20%, rgba(255, 255, 255, 0.1) 36%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(0deg, rgba(8, 24, 48, 0.32) 0%, rgba(8, 24, 48, 0) 20%);
+}
+
+#railsaathi-landing .landing-hero.scene::after {
+  content: none;
+  display: none;
+}
+
+#railsaathi-landing .scene .inner {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-rows: 44px 1fr auto;
+  padding-top: max(8px, env(safe-area-inset-top, 0px));
+  padding-bottom: max(26px, env(safe-area-inset-bottom, 0px));
+  padding-left: max(clamp(16px, 4.4vw, 72px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(16px, 4.4vw, 72px), env(safe-area-inset-right, 0px));
+}
+
+#railsaathi-landing .scene .copy {
+  align-self: center;
+  max-width: 700px;
+  padding-bottom: 4vh;
+}
+
+#railsaathi-landing .scene h1.hero-headline {
+  margin: 0;
+  font: 400 clamp(48px, 6.4vw, 106px)/0.98 var(--serif);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-shadow: 0 2px 20px rgba(255, 255, 255, 0.65);
+}
+
+#railsaathi-landing[data-theme="dark"] .scene h1.hero-headline {
+  text-shadow: 0 2px 24px rgba(4, 10, 20, 0.75);
+}
+
+#railsaathi-landing .scene h1 .ln {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+#railsaathi-landing .scene h1 .ln span {
+  display: inline-block;
+}
+
+#railsaathi-landing .scene h1 em {
+  font-style: normal;
+  color: var(--blue);
+}
+
+#railsaathi-landing .scene .lede {
+  margin: 22px 0 0;
+  max-width: 440px;
+  font: 700 clamp(15px, 1.1vw, 16.5px)/1.75 var(--sans);
+  color: #050a12;
+  text-shadow: 0 1px 14px rgba(255, 255, 255, 0.78);
+  transition: opacity 0.6s var(--ease);
+}
+
+#railsaathi-landing[data-theme="dark"] .scene .lede {
+  color: #ffffff;
+  text-shadow: 0 1px 16px rgba(4, 10, 20, 0.85);
+}
+
+#railsaathi-landing .scene .ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin-top: 34px;
+}
+
+#railsaathi-landing .scene .ctas .pill {
+  height: 52px;
+  padding: 0 24px 0 28px;
+  font-size: 14.5px;
+}
+
+#railsaathi-landing .scene .play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 52px;
+  padding: 0 24px 0 18px;
+  border-radius: 999px;
+  font: 600 14.5px var(--sans);
+  color: var(--ink);
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1.5px solid rgba(14, 26, 43, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 26px -14px rgba(14, 26, 43, 0.35);
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease), scale 0.3s var(--ease);
+}
+
+#railsaathi-landing .scene .play:hover {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(14, 26, 43, 0.35);
+  scale: 1.03;
+}
+
+#railsaathi-landing .scene .play:active {
+  scale: 0.95;
+}
+
+#railsaathi-landing .scene .play .disc {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(22, 103, 200, 0.12);
+  color: var(--blue);
+  flex-shrink: 0;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+#railsaathi-landing .scene .play:hover .disc {
+  background: var(--blue);
+  color: #ffffff;
+  scale: 1;
+}
+
+#railsaathi-landing[data-theme="dark"] .scene .play {
+  background: rgba(15, 28, 48, 0.78);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #f1f5f9;
+}
+
+#railsaathi-landing[data-theme="dark"] .scene .play:hover {
+  background: rgba(15, 28, 48, 0.94);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+#railsaathi-landing[data-theme="dark"] .scene .play .disc {
+  background: rgba(59, 130, 246, 0.22);
+  color: #60a5fa;
+}
+
+#railsaathi-landing[data-theme="dark"] .scene .play:hover .disc {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+#railsaathi-landing .scene .play .disc svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Right edge vertical words */
+#railsaathi-landing .scene .aside {
+  position: absolute;
+  right: max(clamp(16px, 4.4vw, 72px), env(safe-area-inset-right, 0px));
+  top: 33vh;
+  display: flex;
+  gap: 16px;
+  color: var(--white);
+}
+
+#railsaathi-landing .scene .aside i {
+  width: 1px;
+  background: var(--white-3);
+}
+
+#railsaathi-landing .scene .aside ul {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+  display: grid;
+  gap: 9px;
+  font: 600 10.5px var(--sans);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 12px rgba(8, 24, 48, 0.35);
+}
+
+/* Bottom row inside hero */
+#railsaathi-landing .scene .foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  color: var(--white);
+}
+
+#railsaathi-landing .scene .chapters {
+  display: flex;
+  gap: 28px;
+  --c: var(--ink);
+  --c-dim: var(--ink-3);
+  --c-track: rgba(14, 26, 43, 0.16);
+}
+
+#railsaathi-landing .scene .chapters div {
+  display: grid;
+  gap: 10px;
+  min-width: 44px;
+  font: 600 12px var(--sans);
+  letter-spacing: 0.12em;
+  color: var(--c-dim);
+  transition: color 0.5s var(--ease);
+}
+
+#railsaathi-landing .scene .chapters div.on {
+  color: var(--c);
+}
+
+#railsaathi-landing .scene .chapters b {
+  position: relative;
+  display: block;
+  height: 2px;
+  background: var(--c-track);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+#railsaathi-landing .scene .chapters b::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--c);
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+}
+
+#railsaathi-landing .scene .next {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+#railsaathi-landing .scene .next small {
+  display: grid;
+  gap: 4px;
+  text-align: right;
+  font: 600 10.5px var(--sans);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--white-2);
+}
+
+#railsaathi-landing .scene .next small b {
+  font: 400 22px var(--serif);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--white);
+}
+
+#railsaathi-landing .scene .next small .sep {
+  height: 1px;
+  width: 100%;
+  background: var(--white-3);
+  margin: 2px 0;
+}
+
+#railsaathi-landing .scene .circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid var(--white-2);
+  display: grid;
+  place-items: center;
+  color: var(--white);
+  text-decoration: none;
+  transition: background 0.4s var(--ease), color 0.4s var(--ease), scale 0.2s var(--ease);
+}
+
+#railsaathi-landing .scene .circle:hover {
+  background: var(--white);
+  color: var(--ink);
+}
+
+#railsaathi-landing .scene .circle:active {
+  scale: 0.95;
+}
+
+#railsaathi-landing .scene .circle svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Below-the-fold Editorial Sections ---------- */
+#railsaathi-landing .landing-section {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(56px, 7vw, 96px) clamp(16px, 4.4vw, 72px);
+}
+
+#railsaathi-landing .landing-section-label {
+  display: inline-block;
+  font: 600 11px var(--sans);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+
+#railsaathi-landing .landing-section-title {
+  font: 400 clamp(30px, 3.6vw, 48px)/1.1 var(--serif);
+  letter-spacing: -0.01em;
+  color: var(--lp-text-title);
+  margin: 0;
+}
+
+#railsaathi-landing .landing-section-subtitle {
+  font: 400 15.5px/1.7 var(--sans);
+  color: var(--lp-text-body);
+  max-width: 580px;
+  margin: 12px 0 0;
+}
+
+#railsaathi-landing .landing-feature-card,
+#railsaathi-landing .landing-workflow-step,
+#railsaathi-landing .landing-download-card,
+#railsaathi-landing .landing-story-card,
+#railsaathi-landing .landing-contact-card,
+#railsaathi-landing .landing-feedback-card,
+#railsaathi-landing .landing-faq details {
+  background: var(--lp-surface-card);
+  border: 1px solid var(--lp-border);
+  border-radius: 18px;
+  box-shadow: 0 12px 32px -18px rgba(14, 26, 43, 0.14);
+}
+
+#railsaathi-landing .landing-feature-icon,
+#railsaathi-landing .landing-workflow-step__num {
+  background: rgba(22, 103, 200, 0.1);
+  color: var(--blue);
+}
+
+#railsaathi-landing .landing-footer {
+  background: #0e1a2b;
+  color: rgba(255, 255, 255, 0.82);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#railsaathi-landing[data-theme="dark"] .landing-footer {
+  background: #050c18;
+  color: rgba(241, 245, 249, 0.84);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#railsaathi-landing .landing-footer .landing-brand__name,
+#railsaathi-landing .landing-footer h3,
+#railsaathi-landing .landing-footer h4 {
+  color: #ffffff;
+}
+
+#railsaathi-landing .landing-footer p,
+#railsaathi-landing .landing-footer .landing-footer-bottom,
+#railsaathi-landing .landing-footer .landing-footer-bottom span {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+#railsaathi-landing .landing-footer a {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+#railsaathi-landing .landing-footer a:hover {
+  color: #ffffff;
+}
+
+#railsaathi-landing .landing-feature-title,
+#railsaathi-landing .landing-workflow-step h3,
+#railsaathi-landing .landing-seo-list strong,
+#railsaathi-landing .landing-faq summary,
+#railsaathi-landing .landing-download__heading,
+#railsaathi-landing .landing-story-card h3,
+#railsaathi-landing .landing-contact-card strong,
+#railsaathi-landing .landing-feedback-card h3 {
+  color: var(--lp-text-title);
+}
+
+#railsaathi-landing .landing-feature-desc,
+#railsaathi-landing .landing-workflow-step p,
+#railsaathi-landing .landing-seo-copy,
+#railsaathi-landing .landing-seo-list li,
+#railsaathi-landing .landing-faq p,
+#railsaathi-landing .landing-download-inline-note p,
+#railsaathi-landing .landing-install-steps span,
+#railsaathi-landing .landing-contact-card p,
+#railsaathi-landing .landing-feedback-card p,
+#railsaathi-landing .landing-feedback-card label {
+  color: var(--lp-text-body);
+}
+
+#railsaathi-landing .landing-download-inline-note span,
+#railsaathi-landing .landing-contact-card span,
+#railsaathi-landing .landing-feedback-eyebrow {
+  color: var(--blue);
+}
+
+#railsaathi-landing .landing-button--secondary {
+  background: var(--blue);
+  color: #ffffff;
+  border: 1px solid transparent;
+}
+
+#railsaathi-landing .landing-button--secondary:hover {
+  background: var(--blue-2);
+  color: #ffffff;
+}
+
+#railsaathi-landing .landing-button--ghost {
+  background: transparent;
+  color: var(--lp-text-title);
+  border: 1.5px solid var(--lp-border);
+}
+
+#railsaathi-landing .landing-button--ghost:hover {
+  background: rgba(22, 103, 200, 0.08);
+  border-color: var(--blue);
+}
+
+#railsaathi-landing .feedback-form select,
+#railsaathi-landing .feedback-form textarea {
+  background: var(--lp-bg);
+  color: var(--lp-text-title);
+  border: 1px solid var(--lp-border);
+}
+
+#railsaathi-landing .feedback-form button[type="submit"] {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+#railsaathi-landing .feedback-form button[type="submit"]:hover {
+  background: var(--blue-2);
+}
+
+/* Editorial cardless below-the-fold layout */
+#railsaathi-landing .landing-section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(56px, 6.5vw, 88px) max(clamp(22px, 5vw, 72px), env(safe-area-inset-right, 0px)) clamp(56px, 6.5vw, 88px) max(clamp(20px, 4.4vw, 72px), env(safe-area-inset-left, 0px));
+  border-top: 1px solid var(--lp-border-subtle);
+}
+
+#railsaathi-landing .landing-section:first-of-type,
+#railsaathi-landing #features {
+  border-top: 0;
+}
+
+#railsaathi-landing .landing-section-header {
+  margin-bottom: 36px;
+}
+
+/* Modules 2x2 responsive showcase */
+#railsaathi-landing .landing-modules-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+#railsaathi-landing .landing-modules-header__icon {
+  width: 34px;
+  height: 34px;
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+#railsaathi-landing .landing-modules-header__icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+#railsaathi-landing .landing-modules-header__divider {
+  width: 1px;
+  height: 36px;
+  background: var(--lp-border);
+  flex-shrink: 0;
+}
+
+#railsaathi-landing .landing-modules-header__title {
+  margin: 0;
+  font: 700 clamp(22px, 2.4vw, 28px)/1.15 var(--sans);
+  color: var(--lp-text-title);
+}
+
+#railsaathi-landing .landing-modules-header__sub {
+  margin: 4px 0 0;
+  font: 400 14px/1.4 var(--sans);
+  color: var(--lp-text-muted);
+}
+
+#railsaathi-landing .landing-modules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+}
+
+#railsaathi-landing .landing-module-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: var(--lp-surface-card);
+  border: 1px solid var(--lp-border);
+  box-shadow: 0 10px 28px -18px rgba(14, 26, 43, 0.16);
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+#railsaathi-landing .landing-module-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background: var(--mod-accent, var(--blue));
+}
+
+#railsaathi-landing .landing-module-card::after {
+  content: "";
+  position: absolute;
+  left: -18px;
+  bottom: -24px;
+  width: 110px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--mod-tint, rgba(22, 103, 200, 0.1));
+  pointer-events: none;
+}
+
+#railsaathi-landing .landing-module-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px -18px rgba(14, 26, 43, 0.24);
+  border-color: var(--mod-accent, var(--blue));
+}
+
+#railsaathi-landing .landing-module-card--blue {
+  --mod-accent: #1d6ce0;
+  --mod-tint: rgba(29, 108, 224, 0.1);
+  --mod-icon-color: #0e2a5c;
+}
+
+#railsaathi-landing .landing-module-card--amber {
+  --mod-accent: #f59e0b;
+  --mod-tint: rgba(245, 158, 11, 0.11);
+  --mod-icon-color: #0e1a2b;
+}
+
+#railsaathi-landing .landing-module-card--green {
+  --mod-accent: #10b981;
+  --mod-tint: rgba(16, 185, 129, 0.11);
+  --mod-icon-color: #064e3b;
+}
+
+#railsaathi-landing .landing-module-card--purple {
+  --mod-accent: #7c3aed;
+  --mod-tint: rgba(124, 58, 237, 0.1);
+  --mod-icon-color: #1e1b4b;
+}
+
+#railsaathi-landing[data-theme="dark"] .landing-module-card {
+  box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.45);
+  --mod-icon-color: #e2e8f0;
+}
+
+#railsaathi-landing .landing-module-card__icon {
+  position: relative;
+  z-index: 1;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: var(--mod-tint, rgba(22, 103, 200, 0.1));
+  color: var(--mod-icon-color, var(--ink));
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+#railsaathi-landing .landing-module-card__body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+#railsaathi-landing .landing-module-card__title {
+  font: 700 17px/1.25 var(--sans);
+  color: var(--lp-text-title);
+}
+
+#railsaathi-landing .landing-module-card__desc {
+  font: 400 13.5px/1.5 var(--sans);
+  color: var(--lp-text-body);
+}
+
+#railsaathi-landing .landing-module-card__arrow {
+  position: relative;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(22, 103, 200, 0.1);
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+#railsaathi-landing .landing-module-card__arrow svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#railsaathi-landing .landing-module-card:hover .landing-module-card__arrow {
+  background: var(--blue);
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+@media (max-width: 768px) {
+  #railsaathi-landing .landing-modules-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  #railsaathi-landing .landing-module-card {
+    padding: 16px 16px 16px 18px;
+    gap: 14px;
+  }
+
+  #railsaathi-landing .landing-module-card__icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 13px;
+    font-size: 20px;
+  }
+
+  #railsaathi-landing .landing-module-card__title {
+    font-size: 15.5px;
+  }
+
+  #railsaathi-landing .landing-module-card__desc {
+    font-size: 13px;
+  }
+}
+
+#railsaathi-landing .landing-editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 32px;
+}
+
+#railsaathi-landing .landing-feature-item {
+  padding-top: 20px;
+  border-top: 1.5px solid var(--lp-border);
+}
+
+#railsaathi-landing .landing-feature-item .landing-feature-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+
+#railsaathi-landing .landing-feature-item .landing-feature-title {
+  margin: 0 0 6px;
+  font: 600 16px/1.3 var(--sans);
+  color: var(--lp-text-title);
+}
+
+#railsaathi-landing .landing-feature-item .landing-feature-desc {
+  margin: 0;
+  font: 400 14px/1.6 var(--sans);
+  color: var(--lp-text-body);
+}
+
+#railsaathi-landing .landing-editorial-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 32px;
+  padding-top: 8px;
+}
+
+#railsaathi-landing .landing-workflow-connector {
+  position: absolute;
+  top: 15px;
+  left: 7px;
+  right: 7px;
+  height: 2px;
+  background: var(--lp-border);
+  border-radius: 999px;
+  overflow: hidden;
+  z-index: 0;
+}
+
+#railsaathi-landing .landing-workflow-connector__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue) 0%, #38bdf8 100%);
+  transform-origin: left center;
+  transform: scaleX(var(--connector-progress, 0));
+  transition: transform 0.35s var(--ease);
+}
+
+#railsaathi-landing .landing-workflow-step-clean {
+  position: relative;
+  z-index: 1;
+  padding-top: 26px;
+  border-top: 0;
+}
+
+#railsaathi-landing .landing-workflow-step-clean .step-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--lp-bg);
+  border: 2.5px solid var(--lp-border);
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+#railsaathi-landing .landing-workflow-step-clean.is-reached .step-dot {
+  background: var(--blue);
+  border-color: var(--blue);
+  box-shadow: 0 0 0 5px rgba(22, 103, 200, 0.18);
+  transform: scale(1.08);
+}
+
+#railsaathi-landing .landing-workflow-step-clean .step-num {
+  display: block;
+  font: 400 28px/1 var(--serif);
+  color: var(--ink-3);
+  margin-bottom: 10px;
+  transition: color 0.3s var(--ease);
+}
+
+#railsaathi-landing .landing-workflow-step-clean.is-reached .step-num {
+  color: var(--blue);
+}
+
+#railsaathi-landing .landing-workflow-step-clean h3 {
+  margin: 0 0 6px;
+  font: 600 16px/1.3 var(--sans);
+  color: var(--lp-text-title);
+}
+
+#railsaathi-landing .landing-workflow-step-clean p {
+  margin: 0;
+  font: 400 14px/1.6 var(--sans);
+  color: var(--lp-text-body);
+}
+
+#railsaathi-landing .landing-editorial-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+
+#railsaathi-landing .landing-editorial-split .landing-section-header {
+  margin-bottom: 0;
+}
+
+#railsaathi-landing .landing-editorial-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 16px;
+  display: grid;
+}
+
+#railsaathi-landing .landing-editorial-list li {
+  display: grid;
+  gap: 4px;
+  padding: 16px 0 16px 12px;
+  margin: 0;
+  border-bottom: 1px solid var(--lp-border);
+}
+
+#railsaathi-landing .landing-editorial-list li:first-child {
+  border-top: 1px solid var(--lp-border);
+}
+
+#railsaathi-landing .landing-editorial-list strong {
+  font: 600 15px/1.3 var(--sans);
+  color: var(--lp-text-title);
+}
+
+#railsaathi-landing .landing-editorial-list span {
+  font: 400 14px/1.55 var(--sans);
+  color: var(--lp-text-body);
+}
+
+#railsaathi-landing .landing-editorial-faq {
+  display: grid;
+  max-width: 820px;
+}
+
+#railsaathi-landing .landing-editorial-faq details {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  border-bottom: 1px solid var(--lp-border);
+  padding: 18px 0;
+}
+
+#railsaathi-landing .landing-editorial-faq details:first-child {
+  border-top: 1px solid var(--lp-border);
+}
+
+#railsaathi-landing .landing-editorial-faq summary {
+  font: 600 15.5px/1.4 var(--sans);
+  color: var(--lp-text-title);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+#railsaathi-landing .landing-editorial-faq summary::after {
+  content: "+";
+  font: 400 20px/1 var(--sans);
+  color: var(--blue);
+  flex-shrink: 0;
+}
+
+#railsaathi-landing .landing-editorial-faq details[open] summary::after {
+  content: "−";
+}
+
+#railsaathi-landing .landing-editorial-faq p {
+  margin: 10px 0 0;
+  font: 400 14px/1.65 var(--sans);
+  color: var(--lp-text-body);
+}
+
+#railsaathi-landing .landing-download-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: clamp(28px, 4vw, 44px);
+  border-radius: 20px;
+  background: var(--lp-surface-card);
+  border: 1px solid var(--lp-border);
+}
+
+#railsaathi-landing .landing-download-banner__copy {
+  max-width: 520px;
+}
+
+#railsaathi-landing .landing-download-banner__copy h2 {
+  margin: 0 0 8px;
+  font: 400 clamp(26px, 3vw, 38px)/1.12 var(--serif);
+  color: var(--lp-text-title);
+}
+
+#railsaathi-landing .landing-download-banner__copy p {
+  margin: 0;
+  font: 400 14.5px/1.6 var(--sans);
+  color: var(--lp-text-body);
+}
+
+#railsaathi-landing .landing-download__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+#railsaathi-landing .landing-editorial-form {
+  display: grid;
+  gap: 16px;
+}
+
+#railsaathi-landing .landing-editorial-form label {
+  display: grid;
+  gap: 6px;
+  font: 600 13px var(--sans);
+  color: var(--lp-text-title);
+}
+
+#railsaathi-landing .landing-editorial-form select,
+#railsaathi-landing .landing-editorial-form textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font: 400 14px/1.5 var(--sans);
+  background: var(--lp-surface);
+  color: var(--lp-text-title);
+  border: 1px solid var(--lp-border);
+}
+
+#railsaathi-landing .landing-editorial-form button[type="submit"] {
+  justify-self: start;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 0;
+  font: 600 14px var(--sans);
+  background: var(--blue);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.25s var(--ease);
+}
+
+#railsaathi-landing .landing-editorial-form button[type="submit"]:hover {
+  background: var(--blue-2);
+}
+
+@media (max-width: 900px) {
+  /* Modules 2x2 responsive showcase */
+#railsaathi-landing .landing-modules-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+#railsaathi-landing .landing-modules-header__icon {
+  width: 34px;
+  height: 34px;
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+#railsaathi-landing .landing-modules-header__icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+#railsaathi-landing .landing-modules-header__divider {
+  width: 1px;
+  height: 36px;
+  background: var(--lp-border);
+  flex-shrink: 0;
+}
+
+#railsaathi-landing .landing-modules-header__title {
+  margin: 0;
+  font: 700 clamp(22px, 2.4vw, 28px)/1.15 var(--sans);
+  color: var(--lp-text-title);
+}
+
+#railsaathi-landing .landing-modules-header__sub {
+  margin: 4px 0 0;
+  font: 400 14px/1.4 var(--sans);
+  color: var(--lp-text-muted);
+}
+
+#railsaathi-landing .landing-modules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+}
+
+#railsaathi-landing .landing-module-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: var(--lp-surface-card);
+  border: 1px solid var(--lp-border);
+  box-shadow: 0 10px 28px -18px rgba(14, 26, 43, 0.16);
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+#railsaathi-landing .landing-module-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background: var(--mod-accent, var(--blue));
+}
+
+#railsaathi-landing .landing-module-card::after {
+  content: "";
+  position: absolute;
+  left: -18px;
+  bottom: -24px;
+  width: 110px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--mod-tint, rgba(22, 103, 200, 0.1));
+  pointer-events: none;
+}
+
+#railsaathi-landing .landing-module-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px -18px rgba(14, 26, 43, 0.24);
+  border-color: var(--mod-accent, var(--blue));
+}
+
+#railsaathi-landing .landing-module-card--blue {
+  --mod-accent: #1d6ce0;
+  --mod-tint: rgba(29, 108, 224, 0.1);
+  --mod-icon-color: #0e2a5c;
+}
+
+#railsaathi-landing .landing-module-card--amber {
+  --mod-accent: #f59e0b;
+  --mod-tint: rgba(245, 158, 11, 0.11);
+  --mod-icon-color: #0e1a2b;
+}
+
+#railsaathi-landing .landing-module-card--green {
+  --mod-accent: #10b981;
+  --mod-tint: rgba(16, 185, 129, 0.11);
+  --mod-icon-color: #064e3b;
+}
+
+#railsaathi-landing .landing-module-card--purple {
+  --mod-accent: #7c3aed;
+  --mod-tint: rgba(124, 58, 237, 0.1);
+  --mod-icon-color: #1e1b4b;
+}
+
+#railsaathi-landing[data-theme="dark"] .landing-module-card {
+  box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.45);
+  --mod-icon-color: #e2e8f0;
+}
+
+#railsaathi-landing .landing-module-card__icon {
+  position: relative;
+  z-index: 1;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: var(--mod-tint, rgba(22, 103, 200, 0.1));
+  color: var(--mod-icon-color, var(--ink));
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+#railsaathi-landing .landing-module-card__body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+#railsaathi-landing .landing-module-card__title {
+  font: 700 17px/1.25 var(--sans);
+  color: var(--lp-text-title);
+}
+
+#railsaathi-landing .landing-module-card__desc {
+  font: 400 13.5px/1.5 var(--sans);
+  color: var(--lp-text-body);
+}
+
+#railsaathi-landing .landing-module-card__arrow {
+  position: relative;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(22, 103, 200, 0.1);
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+#railsaathi-landing .landing-module-card__arrow svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#railsaathi-landing .landing-module-card:hover .landing-module-card__arrow {
+  background: var(--blue);
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+@media (max-width: 768px) {
+  #railsaathi-landing .landing-modules-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  #railsaathi-landing .landing-module-card {
+    padding: 16px 16px 16px 18px;
+    gap: 14px;
+  }
+
+  #railsaathi-landing .landing-module-card__icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 13px;
+    font-size: 20px;
+  }
+
+  #railsaathi-landing .landing-module-card__title {
+    font-size: 15.5px;
+  }
+
+  #railsaathi-landing .landing-module-card__desc {
+    font-size: 13px;
+  }
+}
+
+#railsaathi-landing .landing-editorial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #railsaathi-landing .landing-editorial-steps {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 0;
+    padding-left: 28px;
+  }
+
+  #railsaathi-landing .landing-workflow-connector {
+    top: 8px;
+    bottom: 24px;
+    left: 7px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  #railsaathi-landing .landing-workflow-connector__fill {
+    transform-origin: top center;
+    transform: scaleY(var(--connector-progress, 0));
+  }
+
+  #railsaathi-landing .landing-workflow-step-clean {
+    padding-top: 0;
+  }
+
+  #railsaathi-landing .landing-workflow-step-clean .step-dot {
+    top: 5px;
+    left: -28px;
+  }
+
+  #railsaathi-landing .landing-editorial-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Modules 2x2 responsive showcase */
+#railsaathi-landing .landing-modules-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+#railsaathi-landing .landing-modules-header__icon {
+  width: 34px;
+  height: 34px;
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+#railsaathi-landing .landing-modules-header__icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+#railsaathi-landing .landing-modules-header__divider {
+  width: 1px;
+  height: 36px;
+  background: var(--lp-border);
+  flex-shrink: 0;
+}
+
+#railsaathi-landing .landing-modules-header__title {
+  margin: 0;
+  font: 700 clamp(22px, 2.4vw, 28px)/1.15 var(--sans);
+  color: var(--lp-text-title);
+}
+
+#railsaathi-landing .landing-modules-header__sub {
+  margin: 4px 0 0;
+  font: 400 14px/1.4 var(--sans);
+  color: var(--lp-text-muted);
+}
+
+#railsaathi-landing .landing-modules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+}
+
+#railsaathi-landing .landing-module-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: var(--lp-surface-card);
+  border: 1px solid var(--lp-border);
+  box-shadow: 0 10px 28px -18px rgba(14, 26, 43, 0.16);
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+#railsaathi-landing .landing-module-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background: var(--mod-accent, var(--blue));
+}
+
+#railsaathi-landing .landing-module-card::after {
+  content: "";
+  position: absolute;
+  left: -18px;
+  bottom: -24px;
+  width: 110px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--mod-tint, rgba(22, 103, 200, 0.1));
+  pointer-events: none;
+}
+
+#railsaathi-landing .landing-module-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px -18px rgba(14, 26, 43, 0.24);
+  border-color: var(--mod-accent, var(--blue));
+}
+
+#railsaathi-landing .landing-module-card--blue {
+  --mod-accent: #1d6ce0;
+  --mod-tint: rgba(29, 108, 224, 0.1);
+  --mod-icon-color: #0e2a5c;
+}
+
+#railsaathi-landing .landing-module-card--amber {
+  --mod-accent: #f59e0b;
+  --mod-tint: rgba(245, 158, 11, 0.11);
+  --mod-icon-color: #0e1a2b;
+}
+
+#railsaathi-landing .landing-module-card--green {
+  --mod-accent: #10b981;
+  --mod-tint: rgba(16, 185, 129, 0.11);
+  --mod-icon-color: #064e3b;
+}
+
+#railsaathi-landing .landing-module-card--purple {
+  --mod-accent: #7c3aed;
+  --mod-tint: rgba(124, 58, 237, 0.1);
+  --mod-icon-color: #1e1b4b;
+}
+
+#railsaathi-landing[data-theme="dark"] .landing-module-card {
+  box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.45);
+  --mod-icon-color: #e2e8f0;
+}
+
+#railsaathi-landing .landing-module-card__icon {
+  position: relative;
+  z-index: 1;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: var(--mod-tint, rgba(22, 103, 200, 0.1));
+  color: var(--mod-icon-color, var(--ink));
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+#railsaathi-landing .landing-module-card__body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+#railsaathi-landing .landing-module-card__title {
+  font: 700 17px/1.25 var(--sans);
+  color: var(--lp-text-title);
+}
+
+#railsaathi-landing .landing-module-card__desc {
+  font: 400 13.5px/1.5 var(--sans);
+  color: var(--lp-text-body);
+}
+
+#railsaathi-landing .landing-module-card__arrow {
+  position: relative;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(22, 103, 200, 0.1);
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+#railsaathi-landing .landing-module-card__arrow svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#railsaathi-landing .landing-module-card:hover .landing-module-card__arrow {
+  background: var(--blue);
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+@media (max-width: 768px) {
+  #railsaathi-landing .landing-modules-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  #railsaathi-landing .landing-module-card {
+    padding: 16px 16px 16px 18px;
+    gap: 14px;
+  }
+
+  #railsaathi-landing .landing-module-card__icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 13px;
+    font-size: 20px;
+  }
+
+  #railsaathi-landing .landing-module-card__title {
+    font-size: 15.5px;
+  }
+
+  #railsaathi-landing .landing-module-card__desc {
+    font-size: 13px;
+  }
+}
+
+#railsaathi-landing .landing-editorial-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* Guarantee every landing section & element remains visible even if scroll reveal hasn't fired */
+#railsaathi-landing .landing-reveal,
+#railsaathi-landing .landing-manifesto,
+#railsaathi-landing .landing-section-title {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+}
+
+/* ---------- Responsive (Horizona <=900px, <=480px, >=1800px) ---------- */
+@media (max-width: 900px) {
+  #railsaathi-landing .landing-topbar {
+    grid-template-columns: 1fr auto;
+    padding-top: max(6px, env(safe-area-inset-top, 0px));
+    padding-bottom: 6px;
+  }
+
+  #railsaathi-landing .landing-nav-links,
+  #railsaathi-landing .landing-topbar .pill,
+  #railsaathi-landing .scene .aside {
+    display: none;
+  }
+
+  #railsaathi-landing .menu {
+    display: grid;
+  }
+
+  #railsaathi-landing .landing-brand__copy {
+    display: none;
+  }
+
+  #railsaathi-landing .scene video,
+  #railsaathi-landing .scene .poster {
+    object-position: 46% 50%;
+    background-position: 46% 50%;
+  }
+
+  #railsaathi-landing .scene::before {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.36) 32%, rgba(255, 255, 255, 0) 56%),
+      linear-gradient(0deg, rgba(8, 24, 48, 0.34) 0%, rgba(8, 24, 48, 0) 20%);
+  }
+
+  #railsaathi-landing .scene .inner {
+    grid-template-rows: 42px 1fr auto;
+    padding-top: max(6px, env(safe-area-inset-top, 0px));
+  }
+
+  #railsaathi-landing .scene .copy {
+    align-self: start;
+    padding-top: 2.5vh;
+    padding-bottom: 0;
+  }
+
+  #railsaathi-landing .scene .chapters {
+    --c: var(--white);
+    --c-dim: var(--white-2);
+    --c-track: rgba(255, 255, 255, 0.35);
+    gap: 18px;
+  }
+
+  #railsaathi-landing .scene .chapters div {
+    min-width: 34px;
+  }
+}
+
+@media (max-width: 480px) {
+  #railsaathi-landing .scene .next small {
+    display: none;
+  }
+}
+
+@media (min-width: 1800px) {
+  #railsaathi-landing .scene {
+    zoom: 1.12;
+  }
+}
+
+@media (min-width: 2300px) {
+  #railsaathi-landing .scene {
+    zoom: 1.3;
   }
 }
 

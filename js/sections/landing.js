@@ -664,6 +664,217 @@
       }
     }
 
+    function initHeroScene() {
+      const landing = document.getElementById('railsaathi-landing');
+      const scene = landing?.querySelector('.scene');
+      if (!landing || !scene) return;
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const gsapRef = window.gsap;
+
+      // 1. Seamless 2-video cross-fade loop & chapter progress bars
+      const videos = Array.from(scene.querySelectorAll('video'));
+      const chapters = Array.from(scene.querySelectorAll('.chapters > div'));
+      const ledeEl = scene.querySelector('.lede');
+      if (videos.length >= 2) {
+        let activeIdx = 0;
+        let fading = false;
+        let rafId = 0;
+        const FADE_SEC = 0.9;
+
+        const playSafe = (vid) => {
+          vid.muted = true;
+          const p = vid.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        };
+
+        playSafe(videos[0]);
+
+        const tick = () => {
+          const cur = videos[activeIdx];
+          const nxt = videos[1 - activeIdx];
+          const dur = cur.duration;
+
+          if (dur && Number.isFinite(dur) && dur > FADE_SEC * 2) {
+            const t = cur.currentTime;
+            const progress = Math.min(1, Math.max(0, t / dur));
+
+            if (chapters.length) {
+              const seg = 1 / chapters.length;
+              chapters.forEach((ch, idx) => {
+                const bar = ch.querySelector('b');
+                const localP = Math.min(1, Math.max(0, (progress - idx * seg) / seg));
+                if (bar) bar.style.setProperty('--p', localP.toFixed(4));
+                ch.classList.toggle('on', progress >= idx * seg && (idx === chapters.length - 1 || progress < (idx + 1) * seg));
+              });
+            }
+
+            if (!fading && dur - t <= FADE_SEC) {
+              fading = true;
+              nxt.currentTime = 0;
+              playSafe(nxt);
+              if (ledeEl && !reducedMotion) {
+                if (gsapRef) {
+                  gsapRef.to(ledeEl, { opacity: 0.15, duration: FADE_SEC * 0.7, ease: 'power1.out' });
+                } else {
+                  ledeEl.style.opacity = '0.15';
+                }
+              }
+              if (gsapRef) {
+                gsapRef.to(nxt, { opacity: 1, duration: FADE_SEC, ease: 'power1.inOut' });
+                gsapRef.to(cur, {
+                  opacity: 0,
+                  duration: FADE_SEC,
+                  ease: 'power1.inOut',
+                  onComplete: () => {
+                    cur.pause();
+                    activeIdx = 1 - activeIdx;
+                    fading = false;
+                    if (ledeEl && !reducedMotion) {
+                      gsapRef.to(ledeEl, { opacity: 1, duration: 0.7, ease: 'power2.out' });
+                    }
+                  }
+                });
+              } else {
+                nxt.classList.add('on');
+                cur.classList.remove('on');
+                cur.pause();
+                activeIdx = 1 - activeIdx;
+                fading = false;
+                if (ledeEl) ledeEl.style.opacity = '1';
+              }
+            }
+          }
+          rafId = window.requestAnimationFrame(tick);
+        };
+
+        rafId = window.requestAnimationFrame(tick);
+        window.addEventListener('beforeunload', () => window.cancelAnimationFrame(rafId), { once: true });
+      }
+
+      // 2. Active navigation link sync (topbar + mobile sheet)
+      const topLinks = Array.from(landing.querySelectorAll('.landing-nav-links a'));
+      const sheetLinks = Array.from(landing.querySelectorAll('.sheet nav a'));
+      const setActiveNav = (href) => {
+        [...topLinks, ...sheetLinks].forEach((link) => {
+          if (link.getAttribute('href') === href) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        });
+      };
+      [...topLinks, ...sheetLinks].forEach((link) => {
+        link.addEventListener('click', () => {
+          const href = link.getAttribute('href');
+          if (href) setActiveNav(href);
+        });
+      });
+
+      // 3. Mobile frosted sheet menu
+      const menuBtn = document.getElementById('landing-mobile-menu-btn');
+      const sheet = document.getElementById('landing-mobile-drawer');
+      const closeTriggers = Array.from(sheet?.querySelectorAll('[data-sheet-close]') || []);
+
+      const openSheet = () => {
+        if (!sheet) return;
+        sheet.classList.add('open');
+        sheet.setAttribute('aria-hidden', 'false');
+        menuBtn?.setAttribute('aria-expanded', 'true');
+        if (gsapRef && !reducedMotion) {
+          gsapRef.fromTo(sheet, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'power2.out' });
+          gsapRef.fromTo(
+            sheet.querySelectorAll('nav a, .sfoot'),
+            { y: 24, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.55, stagger: 0.05, ease: 'expo.out', clearProps: 'transform,opacity' }
+          );
+        }
+      };
+
+      const closeSheet = () => {
+        if (!sheet || !sheet.classList.contains('open')) return;
+        sheet.classList.remove('open');
+        sheet.setAttribute('aria-hidden', 'true');
+        menuBtn?.setAttribute('aria-expanded', 'false');
+      };
+
+      menuBtn?.addEventListener('click', openSheet);
+      closeTriggers.forEach((el) => el.addEventListener('click', closeSheet));
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeSheet();
+      });
+
+      // 4. GSAP Entrance (expo.out)
+      if (gsapRef && !reducedMotion) {
+        const tl = gsapRef.timeline({ defaults: { ease: 'expo.out' } });
+        tl.from(landing.querySelectorAll('.landing-topbar .landing-brand, .landing-nav-links a, .landing-topbar__controls > *'), {
+          y: -18,
+          opacity: 0,
+          duration: 0.9,
+          stagger: 0.04,
+          clearProps: 'transform,opacity'
+        })
+          .from(
+            scene.querySelectorAll('.hero-headline .ln span'),
+            { yPercent: 110, duration: 1.05, stagger: 0.1, clearProps: 'transform' },
+            '-=0.65'
+          )
+          .from(
+            scene.querySelectorAll('.lede, .ctas'),
+            { y: 22, opacity: 0, duration: 0.85, stagger: 0.1, clearProps: 'transform,opacity' },
+            '-=0.7'
+          )
+          .from(
+            scene.querySelectorAll('.aside, .foot'),
+            { y: 18, opacity: 0, duration: 0.8, stagger: 0.08, clearProps: 'transform,opacity' },
+            '-=0.65'
+          );
+      }
+      // 5. Real-time workflow dot connector on scroll into view
+      const workflowWrap = document.getElementById('landing-workflow-steps');
+      const workflowSteps = Array.from(workflowWrap?.querySelectorAll('[data-workflow-step]') || []);
+      if (workflowWrap && workflowSteps.length) {
+        const setConnectorProgress = (p) => {
+          const clamped = Math.min(1, Math.max(0, p));
+          workflowWrap.style.setProperty('--connector-progress', clamped.toFixed(4));
+          workflowSteps.forEach((step, idx) => {
+            const threshold = workflowSteps.length > 1 ? idx / (workflowSteps.length - 1) : 0;
+            step.classList.toggle('is-reached', clamped >= threshold - 0.02);
+          });
+        };
+
+        if (reducedMotion || !('IntersectionObserver' in window)) {
+          setConnectorProgress(1);
+        } else {
+          let workflowRaf = 0;
+          const runConnectorAnimation = () => {
+            window.cancelAnimationFrame(workflowRaf);
+            const start = performance.now();
+            const duration = 1600;
+            const stepFrame = (now) => {
+              const raw = Math.min(1, (now - start) / duration);
+              const eased = 1 - Math.pow(1 - raw, 3);
+              setConnectorProgress(eased);
+              if (raw < 1) workflowRaf = window.requestAnimationFrame(stepFrame);
+            };
+            setConnectorProgress(0);
+            workflowRaf = window.requestAnimationFrame(stepFrame);
+          };
+
+          const wfObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  runConnectorAnimation();
+                } else if (entry.boundingClientRect.top > window.innerHeight * 0.9) {
+                  setConnectorProgress(0);
+                }
+              });
+            },
+            { threshold: 0.25 }
+          );
+          wfObserver.observe(workflowWrap);
+        }
+      }
+    }
+
     function initMarketingLanding() {
       if (marketingLandingInitialized) {
         updateLandingProgress();
@@ -672,6 +883,7 @@
       }
 
       marketingLandingInitialized = true;
+      initHeroScene();
       initLandingReveals();
 
       const tabs = Array.from(document.querySelectorAll('[data-phone-tab]'));

@@ -5,44 +5,17 @@ const https = require('https');
 let cachedArticles = null;
 let cachedAt = 0;
 const CACHE_MS = 10 * 60 * 1000;
-const OXYLABS_SEARCH_URL = 'https://webapi.oxylabs.io/v1/search';
-const OXYLABS_QUERY = '(Indian Railways OR IRCTC) latest news';
+const FREENEWS_API_URL = 'https://api.freenewsapi.io/v1/news?language=en&country=in&in_title=railway';
 const NON_NEWS_HOSTS = new Set([
   'wikipedia.org',
   'irctc.co.in',
   'indianrail.gov.in',
   'indianrailways.gov.in'
 ]);
-const RAILWAY_TERMS = /\b(?:indian railways?|ministry of railways?|railway board|irctc|indian railway traffic|railway station|railway train|railway track|railway zone|railway ministry|northern railway|eastern railway|western railway|central railway|southern railway|north eastern railway|north central railway|north western railway|south eastern railway|south central railway|east central railway|east coast railway|west central railway|vande bharat|memu|blw)\b/i;
+const RAILWAY_TERMS = /\b(?:indian railways?|ministry of railways?|railway board|irctc|railways?|vande bharat|memu|blw)\b/i;
 
 function firstValue(...values) {
   return values.find(value => typeof value === 'string' && value.trim())?.trim() || '';
-}
-
-function parseOxylabsResults(payload) {
-  const results = Array.isArray(payload?.results)
-    ? payload.results
-    : Array.isArray(payload?.data?.results)
-      ? payload.data.results
-      : [];
-
-  return results
-    .map(result => ({
-      title: firstValue(result.title, result.name, result.heading),
-      url: firstValue(result.url, result.link),
-      source: firstValue(result.source, result.publisher, result.domain),
-      publishedAt: firstValue(result.published_at, result.publishedAt, result.date),
-      description: firstValue(result.description, result.snippet, result.content)
-    }))
-    .filter(article => {
-      if (!article.title || !article.url || !isIndianRailwayArticle(article)) return false;
-      try {
-        const hostname = new URL(article.url).hostname.replace(/^www\./, '');
-        return ![...NON_NEWS_HOSTS].some(host => hostname === host || hostname.endsWith(`.${host}`));
-      } catch {
-        return false;
-      }
-    });
 }
 
 function isIndianRailwayArticle(article) {
@@ -52,11 +25,46 @@ function isIndianRailwayArticle(article) {
     article.content,
     article.source?.name,
     article.source_name,
-    article.source
+    article.source,
+    article.publisher
   ]
     .filter(Boolean)
     .join(' ');
   return RAILWAY_TERMS.test(text);
+}
+
+function parseFreeNewsResults(payload) {
+  const results = Array.isArray(payload?.data)
+    ? payload.data
+    : Array.isArray(payload?.articles)
+      ? payload.articles
+      : Array.isArray(payload?.results)
+        ? payload.results
+        : [];
+
+  return results
+    .map(result => {
+      const title = firstValue(result.title, result.name, result.heading);
+      const source = firstValue(result.publisher, result.source?.name, result.source, result.domain) || 'News source';
+      const rawUrl = firstValue(result.url, result.link);
+      const url = rawUrl || (title ? `https://news.google.com/search?q=${encodeURIComponent(`${title} ${source}`)}` : '');
+      return {
+        title,
+        url,
+        source,
+        publishedAt: firstValue(result.published_at, result.publishedAt, result.date),
+        description: firstValue(result.description, result.snippet, result.content)
+      };
+    })
+    .filter(article => {
+      if (!article.title || !article.url || !isIndianRailwayArticle(article)) return false;
+      try {
+        const hostname = new URL(article.url).hostname.replace(/^www\./, '');
+        return ![...NON_NEWS_HOSTS].some(host => hostname === host || hostname.endsWith(`.${host}`));
+      } catch {
+        return false;
+      }
+    });
 }
 
 function sendJson(res, statusCode, payload) {
@@ -70,16 +78,13 @@ function sendJson(res, statusCode, payload) {
   res.end(JSON.stringify(payload));
 }
 
-function requestJson(url, payload, token, timeoutMs) {
+function requestFreeNews(url, apiKey, timeoutMs) {
   return new Promise((resolve, reject) => {
-    const body = JSON.stringify(payload);
     const request = https.request(url, {
-      method: 'POST',
+      method: 'GET',
       headers: {
         Accept: 'application/json',
-        'Content-Type': 'application/json',
-        Authorization: 'Bearer ' + token,
-        'Content-Length': Buffer.byteLength(body),
+        'x-api-key': apiKey,
         'User-Agent': 'RailSaarthi/1.0 railway-news'
       }
     }, response => {
@@ -92,9 +97,8 @@ function requestJson(url, payload, token, timeoutMs) {
       }));
       response.on('error', reject);
     });
-    request.write(body);
     request.setTimeout(timeoutMs, () => {
-      request.destroy(Object.assign(new Error('Search request timed out'), { name: 'AbortError' }));
+      request.destroy(Object.assign(new Error('News request timed out'), { name: 'AbortError' }));
     });
     request.on('error', reject);
     request.end();
@@ -110,18 +114,20 @@ module.exports = async function indianRailwayNews(req, res) {
     return sendJson(res, 200, { articles: cachedArticles });
   }
 
-  const token = String(process.env.OXYLABS_API_TOKEN || '').trim();
-  if (!token) {
+  const apiKey = String(
+    process.env.FREENEWS_API_KEY ||
+    process.env.INDIAN_RAILWAY_NEWS_API_KEY ||
+    ''
+  ).trim();
+
+  if (!apiKey) {
     return sendJson(res, 503, {
       error: 'Railway news is not configured on the server.'
     });
   }
 
   try {
-    const response = await requestJson(OXYLABS_SEARCH_URL, {
-      query: OXYLABS_QUERY,
-      max_results: 10
-    }, token, 12000);
+    const response = await requestFreeNews(FREENEWS_API_URL, apiKey, 12000);
     if (response.statusCode < 200 || response.statusCode >= 300) {
       return sendJson(res, response.statusCode === 429 ? 429 : 502, {
         error: 'The railway news service could not be reached.'
@@ -137,7 +143,7 @@ module.exports = async function indianRailwayNews(req, res) {
       });
     }
 
-    cachedArticles = parseOxylabsResults(payload)
+    cachedArticles = parseFreeNewsResults(payload)
       .slice(0, 8)
       .map(article => ({
         title: String(article.title),

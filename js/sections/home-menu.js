@@ -1,10 +1,10 @@
-﻿(function () {
+(function () {
   "use strict";
 
   let railwayNewsLoaded = false;
   let railwayNewsRequest = null;
 
-  const RAILWAY_TERMS = /\b(?:indian railways?|ministry of railways?|railway board|irctc|indian railway traffic|railway station|railway train|railway track|railway zone|railway ministry|northern railway|eastern railway|western railway|central railway|southern railway|north eastern railway|north central railway|north western railway|south eastern railway|south central railway|east central railway|east coast railway|west central railway|vande bharat|memu|blw)\b/i;
+  const RAILWAY_TERMS = /\b(?:indian railways?|ministry of railways?|railway board|irctc|railways?|vande bharat|memu|blw)\b/i;
 
   function isIndianRailwayArticle(article) {
     const text = [
@@ -72,6 +72,10 @@
           data = null;
         }
         if (!response.ok) {
+          if (response.status === 404) {
+            list.textContent = "Coming soon";
+            return null;
+          }
           throw new Error((data && data.error) ? data.error : "Unable to load railway news");
         }
         if (!data || !Array.isArray(data.articles)) {
@@ -80,14 +84,17 @@
         return data.articles.filter(isIndianRailwayArticle);
       })
       .then(articles => {
-        const count = renderRailwayNewsArticles(list, articles || []);
-        if (!count) list.textContent = "No Indian Railway news available.";
+        if (!articles) return;
+        const count = renderRailwayNewsArticles(list, articles);
+        if (!count) list.textContent = "Coming soon";
         railwayNewsLoaded = true;
       })
       .catch(error => {
         railwayNewsLoaded = false;
-        console.error("Could not load Indian Railway news:", error);
-        list.textContent = "Indian Railway news is temporarily unavailable.";
+        if (!["127.0.0.1", "localhost"].includes(window.location.hostname)) {
+          console.error("Could not load Indian Railway news:", error);
+        }
+        list.textContent = "Coming soon";
       })
       .finally(() => {
         railwayNewsRequest = null;

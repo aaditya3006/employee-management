@@ -15,88 +15,11 @@
       justify-content: center;
       gap: 16px;
       padding: 1rem;
-      background-color: #000000;
-      background-image:
-        linear-gradient(180deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.68)),
-        url('../../images/train0.webp');
-      background-position: center, center;
-      background-repeat: no-repeat;
-      background-size: cover;
+      background: rgba(8, 18, 32, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       animation: none;
       overflow: hidden;
-    }
-
-    #login-screen .track-container {
-      position: absolute;
-      bottom: 8%;
-      width: 100%;
-      height: 8px;
-      background: #334155;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
-    }
-
-    #login-screen .sleepers {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      background-image: linear-gradient(90deg, transparent 50%, #0f172a 50%);
-      background-size: 30px 100%;
-      animation: moveTracks 0.4s linear infinite;
-    }
-
-    #login-screen .login-train {
-      position: absolute;
-      bottom: calc(8% + 8px);
-      left: -500px;
-      width: 320px;
-      height: 42px;
-      background: linear-gradient(to bottom, #cf1d1d 0%, #b91c1c 50%, #7f1d1d 100%);
-      border-radius: 4px 30px 2px 5px;
-      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.6);
-      animation: trainRun 12s linear infinite;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      border-top: 2px solid rgba(255, 255, 255, 0.2);
-    }
-
-    #login-screen .login-train::before {
-      content: "";
-      position: absolute;
-      top: 8px;
-      left: 50px;
-      width: 220px;
-      height: 14px;
-      background-image: repeating-linear-gradient(90deg, #1e293b 0px, #1e293b 15px, transparent 15px, transparent 25px);
-      opacity: 0.8;
-    }
-
-    #login-screen .login-train::after {
-      content: "INDIAN RAILWAYS";
-      position: absolute;
-      bottom: 4px;
-      left: 60px;
-      color: rgba(255, 255, 255, 0.9);
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      white-space: nowrap;
-      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
-    }
-
-    #login-particles-container {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .login-particle {
-      position: absolute;
-      background: rgba(255, 255, 255, 0.15);
-      border-radius: 50%;
-      pointer-events: none;
-      animation: floatParticle 8s infinite linear;
     }
 
     .login-glass-card {

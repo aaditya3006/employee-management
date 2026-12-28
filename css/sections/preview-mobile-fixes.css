@@ -400,20 +400,35 @@
   min-height: 40px;
 }
 
+#ta-journal-wrapper .ta-label {
+  display: block;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
 #ta-journal-wrapper .ta-radio-group {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  margin-top: 0;
 }
 
 #ta-journal-wrapper .ta-radio-label {
   box-sizing: border-box;
-  min-height: 40px;
-  padding: 7px 10px;
+  display: inline-flex;
+  align-items: center;
   gap: 7px;
+  min-height: 36px;
+  height: auto;
+  padding: 6px 12px;
+  margin: 0;
   border: 1px solid #cbd5e1;
   border-radius: 10px;
   background: #fff;
-  line-height: 1.2;
+  line-height: 1.25;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 #ta-journal-wrapper .ta-radio-label:has(input[type="radio"]:checked) {
@@ -948,16 +963,30 @@
   #ta-journal-wrapper .ta-percentage-options {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 5px;
+    gap: 8px;
   }
   #ta-journal-wrapper .ta-percentage-options .ta-radio-label {
     min-width: 0;
-    min-height: 31px;
+    min-height: 36px;
     justify-content: flex-start;
-    padding: 4px 5px;
-    gap: 4px;
+    padding: 6px 8px;
+    gap: 6px;
     white-space: nowrap;
-    font-size: 11px;
+    font-size: 12px;
+  }
+  #ta-journal-wrapper .ta-rate-options {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #ta-journal-wrapper .ta-rate-options .ta-radio-label {
+    min-width: 0;
+    min-height: 36px;
+    justify-content: flex-start;
+    padding: 6px 8px;
+    gap: 6px;
+    white-space: nowrap;
+    font-size: 12px;
   }
   #ta-journal-wrapper .ta-radio-label { align-items: center; }
   #ta-journal-wrapper .ta-radio-label input[type="radio"] { align-self: center; vertical-align: middle; }

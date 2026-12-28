@@ -124,7 +124,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@200;300;400;600;700&family=Italiana&family=Noto+Sans+Devanagari:wght@400;700&family=Poppins:wght@300;400;600&family=Sora:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=DM+Serif+Display:ital@0;1&family=Inter:wght@200;300;400;600;700&family=Italiana&family=Noto+Sans+Devanagari:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@300;400;600&family=Sora:wght@400;500;600;700;800&display=swap">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <link rel="stylesheet" href="css/base.css">
   <!-- Section Scoped CSS -->
   <link rel="stylesheet" href="css/sections/landing.css">
@@ -310,14 +311,6 @@
   ============================================= -->
   <div id="railsaathi-landing" class="no-print" data-theme="light" aria-hidden="false">
     <div id="landing-scroll-progress" class="landing-scroll-progress"></div>
-    <div class="landing-ambient"></div>
-    <div class="landing-grid"></div>
-    <button type="button" class="landing-theme-toggle" data-theme-toggle aria-label="Switch to dark theme"
-      aria-pressed="false">
-      <svg data-theme-icon viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.5 8.5 0 1 0 20.5 15.2Z"></path>
-      </svg>
-    </button>
 
     <!-- Header / Navigation -->
     <header class="landing-topbar">
@@ -326,14 +319,14 @@
           <img src="images/railsaathi-logo.png" alt="RailSaarthi Logo">
         </div>
         <div class="landing-brand__meta">
-          <h1 class="landing-brand__name" data-typing-brand aria-label="RailSaarthi">RailSaarthi</h1>
+          <span class="landing-brand__name" data-typing-brand aria-label="RailSaarthi">RailSaarthi</span>
           <p class="landing-brand__copy" id="landing-nav-copy" lang="hi">TA banao, aasani se!!</p>
         </div>
       </a>
 
       <!-- Desktop Nav Links -->
       <nav class="landing-nav-links" aria-label="Main Navigation">
-        <a href="#landing-home" class="landing-nav-link">Home</a>
+        <a href="#landing-home" class="landing-nav-link" aria-current="page">Home</a>
         <a href="#features" class="landing-nav-link">Features</a>
         <a href="#workflow" class="landing-nav-link">Workforce Flow</a>
         <a href="#online-ta-journal" class="landing-nav-link">TA Journal</a>
@@ -348,120 +341,205 @@
           <button type="button" data-lang-option="hi" aria-pressed="false">हिं</button>
           <button type="button" data-lang-option="mr" aria-pressed="false">मर</button>
         </div>
-        <a href="#login" class="landing-topbar__cta" id="landing-topbar-login"
+        <button type="button" class="landing-theme-toggle" data-theme-toggle aria-label="Switch to dark theme"
+          aria-pressed="false">
+          <svg data-theme-icon viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.5 8.5 0 1 0 20.5 15.2Z"></path>
+          </svg>
+        </button>
+        <a href="#login" class="landing-topbar__cta pill" id="landing-topbar-login"
           onclick="return window.openMarketingLogin(event)">
-          <i class="fa-solid fa-lock" style="font-size:0.75rem;"></i>
           <span>Login</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
         </a>
-
+        <button type="button" class="landing-menu-btn menu" id="landing-mobile-menu-btn" aria-label="Open menu"
+          aria-expanded="false" aria-controls="landing-mobile-drawer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>
+        </button>
       </div>
     </header>
 
-    <!-- Mobile Drawer -->
-    <div class="landing-mobile-drawer" id="landing-mobile-drawer">
-      <a href="#landing-home"
-        onclick="document.getElementById('landing-mobile-drawer').classList.remove('is-open')">Home</a>
-      <a href="#features"
-        onclick="document.getElementById('landing-mobile-drawer').classList.remove('is-open')">Features & Modules</a>
-      <a href="#workflow"
-        onclick="document.getElementById('landing-mobile-drawer').classList.remove('is-open')">Workforce Flow</a>
-      <a href="#online-ta-journal"
-        onclick="document.getElementById('landing-mobile-drawer').classList.remove('is-open')">TA Journal Guidelines</a>
-      <a href="#faq" onclick="document.getElementById('landing-mobile-drawer').classList.remove('is-open')">Frequently
-        Asked Questions</a>
-      <a href="#download" onclick="document.getElementById('landing-mobile-drawer').classList.remove('is-open')">Android
-        APK Download</a>
+    <!-- Mobile Full-Screen Sheet Drawer -->
+    <div class="landing-mobile-drawer sheet" id="landing-mobile-drawer" role="dialog" aria-modal="true"
+      aria-label="Mobile Navigation" aria-hidden="true">
+      <div class="bar">
+        <a href="#landing-home" class="landing-brand" data-sheet-close>
+          <div class="landing-brand__mark">
+            <img src="images/railsaathi-logo.png" alt="RailSaarthi Logo">
+          </div>
+          <div class="landing-brand__meta">
+            <span class="landing-brand__name">RailSaarthi</span>
+          </div>
+        </a>
+        <button type="button" class="close" id="landing-mobile-close-btn" aria-label="Close menu" data-sheet-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <nav aria-label="Mobile Links">
+        <a href="#landing-home" aria-current="page" data-sheet-close><small>01</small>Home</a>
+        <a href="#features" data-sheet-close><small>02</small>Features</a>
+        <a href="#workflow" data-sheet-close><small>03</small>Workforce Flow</a>
+        <a href="#online-ta-journal" data-sheet-close><small>04</small>TA Journal</a>
+        <a href="#faq" data-sheet-close><small>05</small>FAQ</a>
+        <a href="#download" data-sheet-close><small>06</small>Download</a>
+      </nav>
+      <div class="sfoot">
+        <p>Digital Travelling Allowance &amp; Duty Workflow Portal</p>
+        <a href="#login" class="pill" data-sheet-close onclick="return window.openMarketingLogin(event)">
+          <span>Continue to Login</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+        </a>
+      </div>
     </div>
 
     <!-- Main Content Shell -->
     <main class="landing-shell">
 
-      <!-- HERO SECTION -->
-      <section class="landing-hero" id="landing-home">
-        <div class="landing-hero__content landing-reveal is-visible">
-          <p class="landing-manifesto" id="landing-manifesto">
-            A smarter way to manage railway field operations—attendance, patrols, TA journals, reports, and everything
-            in between.
-          </p>
+      <!-- HERO SECTION (Horizona-inspired full-bleed film + editorial haze) -->
+      <section class="landing-hero scene" id="landing-home" aria-label="RailSaarthi Hero">
+        <div class="poster" aria-hidden="true"></div>
+        <video class="on" muted playsinline autoplay preload="metadata" poster="media/poster.webp" aria-hidden="true">
+          <source src="media/train.mp4" type="video/mp4">
+        </video>
+        <video muted playsinline preload="metadata" aria-hidden="true">
+          <source src="media/train.mp4" type="video/mp4">
+        </video>
 
-          <div class="landing-cta-row">
-            <a href="#login" class="landing-button landing-button--primary"
-              onclick="return window.openMarketingLogin(event)">
-              <i class="fa-solid fa-lock"></i>
-              <span id="landing-hero-login">Continue to Login</span>
-            </a>
-            <a href="https://github.com/aaditya3006/Railsaathi/releases/download/Railsaathi/Railsaathi.apk"
-              class="landing-button landing-button--ghost" onclick="return window.startMarketingDownload(event)">
-              <i class="fa-solid fa-download"></i>
-              <span id="landing-hero-download">Download APK</span>
-            </a>
+        <div class="inner">
+          <div class="hero-top-spacer" aria-hidden="true"></div>
+
+          <div class="copy landing-hero__content">
+            <h1 class="hero-headline" aria-label="Smart Rail, Effortless Workflows">
+              <span class="ln"><span>Smart Rail,</span></span>
+              <span class="ln"><span>Effortless</span></span>
+              <span class="ln"><span><em>Workflows</em></span></span>
+            </h1>
+
+            <p class="lede landing-manifesto" id="landing-manifesto">
+              A smarter way to manage railway field operations—attendance, patrols, TA journals, reports, and everything
+              in between.
+            </p>
+
+            <div class="ctas landing-cta-row">
+              <a href="#login" class="pill landing-button landing-button--primary" id="landing-hero-login-link"
+                onclick="return window.openMarketingLogin(event)">
+                <span id="landing-hero-login">Continue to Login</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+              </a>
+              <a href="https://github.com/aaditya3006/Railsaathi/releases/download/Railsaathi/Railsaathi.apk"
+                class="play landing-button landing-button--ghost" onclick="return window.startMarketingDownload(event)">
+                <span class="disc" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 3v11m-4.5-4.5L12 14l4.5-4.5M5 19h14" /></svg>
+                </span>
+                <span id="landing-hero-download">Download APK</span>
+              </a>
+            </div>
           </div>
-        </div>
 
-        <!-- Hero Right: Dynamic Railway Infrastructure Showcase -->
-        <div class="landing-hero__visual landing-reveal is-visible">
-          <div class="landing-hero__panel">
-            <figure class="landing-marvel-gallery is-animating" id="landing-marvel-gallery" aria-live="polite">
-              <span class="landing-marvel-category-badge" id="landing-marvel-category">VANDE BHARAT EXPRESS</span>
-              <img id="landing-marvel-image" src="images/train0.webp" alt="Indian railway train" loading="eager" fetchpriority="high"
-                decoding="async">
-              <figcaption class="landing-hero__media-caption">
-                <span id="landing-marvel-title">Vande Bharat Express</span>
-                <strong id="landing-marvel-copy">A faster, brighter way to move across India.</strong>
-                <small id="landing-marvel-detail">Built for modern railway journeys.</small>
-              </figcaption>
-            </figure>
+          <aside class="aside" aria-label="Core modules">
+            <i aria-hidden="true"></i>
+            <ul>
+              <li>Attendance</li>
+              <li>Patrols</li>
+              <li>TA Journal</li>
+              <li>Reports</li>
+            </ul>
+          </aside>
+
+          <div class="foot">
+            <div class="chapters" aria-label="Journey progress">
+              <div class="on"><span>01</span><b></b></div>
+              <div><span>02</span><b></b></div>
+              <div><span>03</span><b></b></div>
+            </div>
+            <div class="next">
+              <small>
+                <span>Field Portal</span>
+                <span class="sep" aria-hidden="true"></span>
+                <b>RailSaarthi</b>
+              </small>
+              <a href="#features" class="circle" aria-label="Explore features">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6" /></svg>
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- FEATURES / CAPABILITIES SECTION -->
       <section class="landing-section" id="features">
-        <div class="landing-section-header landing-reveal">
-          <span class="landing-section-label">Core Capabilities</span>
-          <h2 class="landing-section-title">Essential Tools for Railway Teams</h2>
+        <div class="landing-modules-header landing-reveal">
+          <span class="landing-modules-header__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+              <path d="m2 12 10 5 10-5" />
+              <path d="m2 17 10 5 10-5" />
+            </svg>
+          </span>
+          <span class="landing-modules-header__divider" aria-hidden="true"></span>
+          <div>
+            <h2 class="landing-modules-header__title">Modules</h2>
+            <p class="landing-modules-header__sub">Access and manage key features of your system</p>
+          </div>
         </div>
 
-        <div class="landing-features-grid">
-          <div class="landing-feature-card landing-reveal">
-            <div class="landing-feature-icon">
-              <i class="fa-solid fa-train-subway"></i>
-            </div>
-            <h3 class="landing-feature-title">TA Journal & Allowances</h3>
-            <p class="landing-feature-desc">
-              Log journeys, review allowance rates and prepare printable journal sheets.
-            </p>
-          </div>
+        <div class="landing-modules-grid">
+          <a href="#login" class="landing-module-card landing-module-card--blue landing-reveal"
+            onclick="return window.openMarketingLogin(event)">
+            <span class="landing-module-card__icon" aria-hidden="true">
+              <i class="fa-solid fa-file-invoice"></i>
+            </span>
+            <span class="landing-module-card__body">
+              <strong class="landing-module-card__title">TA Journal &amp; Allowances</strong>
+              <span class="landing-module-card__desc">Log journeys, review rates and export printable sheets.</span>
+            </span>
+            <span class="landing-module-card__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
+            </span>
+          </a>
 
-          <div class="landing-feature-card landing-reveal">
-            <div class="landing-feature-icon">
-              <i class="fa-solid fa-moon"></i>
-            </div>
-            <h3 class="landing-feature-title">Patrol & Duty Logs</h3>
-            <p class="landing-feature-desc">
-              Record beats, patrol timings and field duties with GPS support.
-            </p>
-          </div>
+          <a href="#login" class="landing-module-card landing-module-card--amber landing-reveal"
+            onclick="return window.openMarketingLogin(event)">
+            <span class="landing-module-card__icon" aria-hidden="true">
+              <i class="fa-solid fa-shield-halved"></i>
+            </span>
+            <span class="landing-module-card__body">
+              <strong class="landing-module-card__title">Patrol &amp; Duty Logs</strong>
+              <span class="landing-module-card__desc">Record beats, patrol timings and GPS duty numbers.</span>
+            </span>
+            <span class="landing-module-card__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
+            </span>
+          </a>
 
-          <div class="landing-feature-card landing-reveal">
-            <div class="landing-feature-icon">
-              <i class="fa-solid fa-clipboard-user"></i>
-            </div>
-            <h3 class="landing-feature-title">Attendance & Shifts</h3>
-            <p class="landing-feature-desc">
-              Track muster, leave and supervisor approvals.
-            </p>
-          </div>
+          <a href="#login" class="landing-module-card landing-module-card--green landing-reveal"
+            onclick="return window.openMarketingLogin(event)">
+            <span class="landing-module-card__icon" aria-hidden="true">
+              <i class="fa-solid fa-calendar-check"></i>
+            </span>
+            <span class="landing-module-card__body">
+              <strong class="landing-module-card__title">Attendance &amp; Shifts</strong>
+              <span class="landing-module-card__desc">Track muster, leave and supervisor approvals.</span>
+            </span>
+            <span class="landing-module-card__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
+            </span>
+          </a>
 
-          <div class="landing-feature-card landing-reveal">
-            <div class="landing-feature-icon">
-              <i class="fa-solid fa-users-gear"></i>
-            </div>
-            <h3 class="landing-feature-title">Staff & Gang Directory</h3>
-            <p class="landing-feature-desc">
-              Manage staff, units and duty allocations. Offline changes sync when connected.
-            </p>
-          </div>
+          <a href="#login" class="landing-module-card landing-module-card--purple landing-reveal"
+            onclick="return window.openMarketingLogin(event)">
+            <span class="landing-module-card__icon" aria-hidden="true">
+              <i class="fa-solid fa-users"></i>
+            </span>
+            <span class="landing-module-card__body">
+              <strong class="landing-module-card__title">Staff &amp; Gang Directory</strong>
+              <span class="landing-module-card__desc">Manage units and duty allocations with offline sync.</span>
+            </span>
+            <span class="landing-module-card__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
+            </span>
+          </a>
         </div>
       </section>
 
@@ -470,62 +548,62 @@
         <div class="landing-section-header landing-reveal">
           <span class="landing-section-label">Operational Workflow</span>
           <h2 class="landing-section-title">From Field Duty to TA Journal</h2>
-          <p class="landing-section-subtitle">
-            Four clear steps from planning a duty to reviewing a printable record.
-          </p>
+          <p class="landing-section-subtitle">Four clear steps from planning a duty to a printable record.</p>
         </div>
 
-        <div class="landing-workflow-grid">
-          <div class="landing-workflow-step landing-reveal">
-            <div class="landing-workflow-step__num">1</div>
+        <div class="landing-workflow-grid landing-editorial-steps" id="landing-workflow-steps">
+          <div class="landing-workflow-connector" aria-hidden="true">
+            <span class="landing-workflow-connector__fill"></span>
+          </div>
+          <div class="landing-workflow-step-clean landing-reveal" data-workflow-step="0">
+            <span class="step-dot" aria-hidden="true"></span>
+            <span class="step-num">01</span>
             <h3>Plan duty</h3>
-            <p>Select a section, beat and shift.</p>
+            <p>Select section, beat and shift.</p>
           </div>
-          <div class="landing-workflow-step landing-reveal">
-            <div class="landing-workflow-step__num">2</div>
+          <div class="landing-workflow-step-clean landing-reveal" data-workflow-step="1">
+            <span class="step-dot" aria-hidden="true"></span>
+            <span class="step-num">02</span>
             <h3>Log movement</h3>
-            <p>Record stations, times, train details and distance.</p>
+            <p>Record stations, timings and distance.</p>
           </div>
-          <div class="landing-workflow-step landing-reveal">
-            <div class="landing-workflow-step__num">3</div>
+          <div class="landing-workflow-step-clean landing-reveal" data-workflow-step="2">
+            <span class="step-dot" aria-hidden="true"></span>
+            <span class="step-num">03</span>
             <h3>Review allowance</h3>
-            <p>Check rates, patrol details and rest adjustments.</p>
+            <p>Verify rates and rest adjustments.</p>
           </div>
-          <div class="landing-workflow-step landing-reveal">
-            <div class="landing-workflow-step__num">4</div>
+          <div class="landing-workflow-step-clean landing-reveal" data-workflow-step="3">
+            <span class="step-dot" aria-hidden="true"></span>
+            <span class="step-num">04</span>
             <h3>Export journal</h3>
-            <p>Prepare a printable TA record for office review.</p>
+            <p>Print or save PDF for office review.</p>
           </div>
         </div>
       </section>
 
       <!-- SEO / TA JOURNAL GUIDANCE SECTION -->
       <section class="landing-section landing-seo-section" id="online-ta-journal">
-        <div class="landing-section-header landing-reveal">
-          <span class="landing-section-label">Online TA Journal</span>
-          <h2 class="landing-section-title">Keep Railway TA Records in Order</h2>
-          <p class="landing-section-subtitle">
-            Record journeys, review monthly details and prepare printable records.
-          </p>
-        </div>
+        <div class="landing-editorial-split">
+          <div class="landing-section-header landing-reveal">
+            <h2 class="landing-section-title">Keep Railway TA Records in Order</h2>
+            <p class="landing-section-subtitle">
+              Maintain monthly journey entries, rest/leave details, and printable records in one place.
+            </p>
+          </div>
 
-        <div class="landing-seo-grid landing-reveal">
-          <p class="landing-seo-copy">
-            Create a digital journal with employee details, an allowance month, journey entries, and any relevant Rest,
-            Leave or CR details.
-          </p>
-          <ul class="landing-seo-list">
+          <ul class="landing-seo-list landing-editorial-list landing-reveal">
             <li>
               <strong>Record journeys</strong>
-              Add stations, times, travel mode, distance, rate and duty purpose.
+              <span>Stations, timings, travel mode, distance and duty purpose.</span>
             </li>
             <li>
               <strong>Review the month</strong>
-              Check movement details and totals before printing.
+              <span>Verify movement totals and rates before printing.</span>
             </li>
             <li>
               <strong>Confirm requirements</strong>
-              Check eligibility and submission rules with your controlling office.
+              <span>Check submission rules with your controlling office.</span>
             </li>
           </ul>
         </div>
@@ -534,137 +612,85 @@
       <!-- FAQ SECTION -->
       <section class="landing-section" id="faq">
         <div class="landing-section-header">
-          <span class="landing-section-label">Questions & Answers</span>
+          <span class="landing-section-label">Questions &amp; Answers</span>
           <h2 class="landing-section-title">Frequently Asked Questions</h2>
-          <p class="landing-section-subtitle">
-            Common questions regarding TA Journal maintenance, allowances, downloads, and official guidelines.
-          </p>
         </div>
 
-        <div class="landing-faq">
-          <details>
-            <summary>What is a TA Journal?</summary>
-            <p>A TA Journal is a detailed record of official journeys, dates, routes, travel mode, timings, distance and
-              allowance details used to prepare a travelling allowance claim.</p>
-          </details>
+        <div class="landing-faq landing-editorial-faq">
           <details>
             <summary>What is a Railway TA Journal?</summary>
-            <p>It organizes the journey and allowance information a railway employee may need for a travelling allowance
-              record, including journey dates, stations, timings, mode and applicable rates.</p>
-          </details>
-          <details>
-            <summary>Can railway employees maintain a TA Journal online?</summary>
-            <p>Yes. An online TA Journal can help employees enter journeys, maintain monthly records, review
-              calculations and generate a printable record.</p>
-          </details>
-          <details>
-            <summary>What information is required in a Railway TA Journal?</summary>
-            <p>Typical fields include employee and posting details, month, date, origin and destination stations,
-              departure and arrival times, mode of travel, distance, allowance rate and journey purpose.</p>
+            <p>A monthly record of official journeys—dates, stations, timings, travel mode, distance and allowance
+              rates—used to prepare a travelling allowance claim.</p>
           </details>
           <details>
             <summary>What is the difference between a TA Journal and a TA Bill?</summary>
-            <p>The TA Journal is the detailed movement and journey record. The TA Bill is the claim submitted for
-              payment, usually supported by the journal and required certifications.</p>
+            <p>The TA Journal logs the detailed movements; the TA Bill is the formal claim submitted for payment.</p>
           </details>
           <details>
-            <summary>Can I download my TA Journal?</summary>
-            <p>RailSaarthi provides a printable journal preview that can be saved or printed as a PDF through the browser
-              print workflow.</p>
+            <summary>Can I download or print my TA Journal?</summary>
+            <p>Yes. RailSaarthi generates a printable journal layout you can save as a PDF via your browser.</p>
           </details>
           <details>
-            <summary>Can I calculate travel allowance using an online TA Journal?</summary>
-            <p>The tool organizes rates and journey entries for calculation, but employees should verify eligibility,
-              applicable rules and final amounts with their controlling office.</p>
+            <summary>Are allowance calculations final?</summary>
+            <p>RailSaarthi organizes rates and totals, but always verify eligibility and final amounts with your
+              controlling office.</p>
           </details>
           <details>
             <summary>Is this an official Indian Railways system?</summary>
-            <p>No. RailSaarthi is an independent digital workflow tool and is not an official Indian Railways website or
-              authorized government submission system unless explicitly approved by the relevant authority.</p>
+            <p>No. RailSaarthi is an independent workflow tool, not an official Indian Railways website.</p>
           </details>
         </div>
       </section>
 
       <!-- ANDROID APK DOWNLOAD SECTION -->
       <section class="landing-section" id="download">
-        <div class="landing-download-grid">
-          <div class="landing-download-card">
-            <span class="landing-download-card__ribbon">
-              <i class="fa-solid fa-mobile-screen-button"></i>
-              <span id="landing-download-ribbon-text">Android release</span>
-            </span>
+        <div class="landing-download-banner">
+          <div class="landing-download-banner__copy">
+            <span class="landing-section-label" id="landing-download-ribbon-text">Android Release</span>
             <h2 class="landing-download__heading" id="landing-download-heading">Direct Android Download</h2>
-            <div class="landing-download__actions">
-              <a href="https://github.com/aaditya3006/Railsaathi/releases/download/Railsaathi/Railsaathi.apk"
-                class="landing-button landing-button--secondary" onclick="return window.startMarketingDownload(event)">
-                <i class="fa-solid fa-download"></i>
-                <span id="landing-download-primary">Download APK</span>
-              </a>
-              <a href="#login" class="landing-button landing-button--ghost"
-                onclick="return window.openMarketingLogin(event)">
-                <i class="fa-solid fa-arrow-right-to-bracket"></i>
-                <span id="landing-download-secondary">Go to Login</span>
-              </a>
-            </div>
-            <div class="landing-download-inline-note">
-              <span id="landing-download-meta-title">Install path</span>
-              <p id="landing-download-meta-copy">One direct APK link without extra pages or hidden steps.</p>
-            </div>
+            <p id="landing-download-meta-copy">One direct APK link—tap to download, allow install on Android, and sign in.</p>
           </div>
-
-          <div class="landing-story-card">
-            <span class="landing-section-label" id="landing-steps-label">Install Steps</span>
-            <h3 class="landing-section-title" id="landing-steps-title" style="font-size:clamp(1.3rem,2.2vw,1.8rem);">
-              Short, Clear, and Phone-Ready</h3>
-            <ol class="landing-install-steps">
-              <li>
-                <b>1</b>
-                <span id="landing-step-1">Tap the APK download button from this page.</span>
-              </li>
-              <li>
-                <b>2</b>
-                <span id="landing-step-2">Allow browser-based installation if Android asks for permission.</span>
-              </li>
-              <li>
-                <b>3</b>
-                <span id="landing-step-3">Install the app and sign in on your phone.</span>
-              </li>
-            </ol>
+          <div class="landing-download__actions">
+            <a href="https://github.com/aaditya3006/Railsaathi/releases/download/Railsaathi/Railsaathi.apk"
+              class="landing-button landing-button--secondary" onclick="return window.startMarketingDownload(event)">
+              <i class="fa-solid fa-download"></i>
+              <span id="landing-download-primary">Download APK</span>
+            </a>
+            <a href="#login" class="landing-button landing-button--ghost"
+              onclick="return window.openMarketingLogin(event)">
+              <i class="fa-solid fa-arrow-right-to-bracket"></i>
+              <span id="landing-download-secondary">Go to Login</span>
+            </a>
           </div>
         </div>
       </section>
 
       <section class="landing-section" id="landing-support">
-        <div class="landing-support-grid">
-          <div class="landing-contact-card">
-            <span>Developer Support</span>
-            <strong>Direct Feedback & Engineering Support</strong>
-            <p>For direct feedback and engineering support, use the suggestion form beside this panel.</p>
+        <div class="landing-editorial-split">
+          <div class="landing-section-header">
+            <span class="landing-section-label">Support &amp; Feedback</span>
+            <h2 class="landing-section-title">Help Shape RailSaarthi</h2>
+            <p class="landing-section-subtitle">Share a feature request, workflow improvement, or bug report directly with
+              the engineering team.</p>
           </div>
-          <div class="landing-feedback-card">
-            <span class="landing-feedback-eyebrow">Help shape RailSaarthi</span>
-            <h3>Suggestions &amp; Feedback</h3>
-            <p>Share an idea for something to add or change.</p>
-            <form class="feedback-form">
-              <label>What can we improve?
-                <select name="category">
-                  <option>Suggestion</option>
-                  <option>Feature request</option>
-                  <option>Change to existing feature</option>
-                  <option>Bug report</option>
-                  <option>Others</option>
-                </select>
-              </label>
-              <label>Your message
-                <textarea name="message" rows="4" maxlength="3000" required
-                  placeholder="Write your suggestion or feedback here..."></textarea>
-              </label>
-              <button type="submit">Send</button>
-              <p class="feedback-status" role="status" aria-live="polite"></p>
-            </form>
-          </div>
+          <form class="feedback-form landing-editorial-form">
+            <label>Category
+              <select name="category">
+                <option>Suggestion</option>
+                <option>Feature request</option>
+                <option>Change to existing feature</option>
+                <option>Bug report</option>
+                <option>Others</option>
+              </select>
+            </label>
+            <label>Message
+              <textarea name="message" rows="3" maxlength="3000" required
+                placeholder="Write your suggestion or feedback..."></textarea>
+            </label>
+            <button type="submit">Send Feedback</button>
+            <p class="feedback-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
-
       </section>
 
     </main>
@@ -723,21 +749,15 @@
    LOGIN SCREEN (from File 2)
 ============================================= -->
   <div id="login-screen">
-    <button type="button" class="login-back-button" aria-label="Back to landing page"
-      onclick="return window.navigatePreAuthSurface('landing', { updateUrl: true, historyMode: 'push' })">
-      <svg viewBox="0 0 24 24" aria-hidden="true" width="19" height="19" fill="none" stroke="currentColor"
-        stroke-width="2">
-        <path d="M15 18 9 12l6-6"></path>
-        <path d="M9 12h10"></path>
-      </svg>
-    </button>
-    <div id="login-particles-container"></div>
-    <div class="track-container">
-      <div class="sleepers"></div>
-    </div>
-    <div class="login-train"></div>
-
     <div class="login-glass-card">
+      <button type="button" class="login-back-button" aria-label="Back to landing page"
+        onclick="return window.navigatePreAuthSurface('landing', { updateUrl: true, historyMode: 'push' })">
+        <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor"
+          stroke-width="2">
+          <path d="M15 18 9 12l6-6"></path>
+          <path d="M9 12h10"></path>
+        </svg>
+      </button>
       <div class="text-center mb-2">
         <div class="login-brand-mark"
           style="width:84px;height:84px;margin:0 auto 12px;border-radius:22px;border:2px solid rgba(255,255,255,0.18);overflow:hidden;display:flex;align-items:center;justify-content:center;background:#ffffff;padding:10px;box-shadow:0 18px 36px rgba(2,6,23,0.22);">
@@ -3083,24 +3103,10 @@
       });
     })();
   </script>
-<script>
-(function(){
-  const hero=document.getElementById('landing-home');
-  if(!hero) return;
-  const rm=window.matchMedia('(prefers-reduced-motion: reduce)');
-  let ticking=false;
-  function update(){
-    if(rm.matches){ hero.style.transform=''; ticking=false; return; }
-    const y=window.scrollY||0;
-    hero.style.transform='translate3d(0,'+(y*0.15)+'px,0)';
-    ticking=false;
-  }
-  window.addEventListener('scroll',function(){ if(!ticking){ requestAnimationFrame(update); ticking=true; } },{passive:true});
-})();
-</script>
     <script type="module">
-      import { inject } from "/js/vendor/vercel-analytics.mjs";
-      inject();
+      if (!["127.0.0.1", "localhost"].includes(window.location.hostname)) {
+        import("/js/vendor/vercel-analytics.mjs").then(({ inject }) => inject()).catch(() => {});
+      }
     </script>
   </body>
 
